@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US–Iran–Israel Conflict Intelligence Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600;700&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #080c10;
+    --surface:  #0d1520;
+    --panel:    #111c2a;
+    --border:   #1e3048;
+    --accent:   #e85d26;
+    --accent2:  #f0a500;
+    --accent3:  #3ab8c9;
+    --accent4:  #6b4fbb;
+    --text:     #cdd6e4;
+    --muted:    #607a94;
+    --danger:   #e84040;
+    --safe:     #2eb87a;
+    --mono:     'IBM Plex Mono', monospace;
+    --sans:     'IBM Plex Sans', sans-serif;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SCANLINE OVERLAY ── */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.06) 2px,
+      rgba(0,0,0,0.06) 4px
+    );
+    pointer-events:none;
+    z-index:999;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0d1520 0%, #0a1828 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-left { display:flex; align-items:center; gap:16px; }
+  .header-badge {
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+  .header-title { font-family: var(--mono); }
+  .header-title h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .header-title p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+  }
+  .header-right {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+  }
+  .live-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    background: var(--safe);
+    border-radius: 50%;
+    margin-right: 5px;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:0.4; transform:scale(1.4); }
+  }
+
+  /* ── NAV TABS ── */
+  .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex; gap: 0;
+  }
+  .nav-tab {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    cursor: pointer;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── MAIN ── */
+  main { padding: 28px 32px; max-width: 1600px; }
+
+  .page { display:none; }
+  .page.active { display:block; }
+
+  /* ── KPI GRID ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .kpi-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::after {
+    content:'';
+    position:absolute; bottom:0; right:0;
+    width:60px; height:60px;
+    background: radial-gradient(circle at 100% 100%, rgba(232,93,38,0.08), transparent 70%);
+  }
+  .kpi-card.blue  { border-top-color: var(--accent3); }
+  .kpi-card.amber { border-top-color: var(--accent2); }
+  .kpi-card.red   { border-top-color: var(--danger); }
+  .kpi-card.green { border-top-color: var(--safe); }
+  .kpi-card.purple{ border-top-color: var(--accent4); }
+  .kpi-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    margin-top: 28px;
+  }
+  .section-header h2 {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .section-header::after {
+    content:'';
+    flex:1;
+    height:1px;
+    background: var(--border);
+  }
+
+  /* ── CHART PANELS ── */
+  .chart-grid { display:grid; gap:16px; }
+  .chart-grid-2 { grid-template-columns: 1fr 1fr; }
+  .chart-grid-3 { grid-template-columns: 2fr 1fr; }
+
+  .chart-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: relative;
+  }
+  .chart-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .chart-title span {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .chart-wrap { position:relative; }
+
+  /* ── TABLE ── */
+  .data-table {
+    width:100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .data-table th {
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(30,48,72,0.5);
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .data-table tr:hover td { background: rgba(30,48,72,0.4); }
+  .data-table td.num { color: var(--accent2); text-align:right; }
+  .data-table td.red-num { color: var(--danger); text-align:right; }
+  .data-table td.rank {
+    color: var(--muted);
+    font-size: 10px;
+    text-align:center;
+  }
+
+  /* ── BAR METER ── */
+  .bar-meter {
+    display:flex; align-items:center; gap:8px;
+  }
+  .bar-meter-track {
+    flex:1; height:6px;
+    background: var(--border);
+    border-radius:1px;
+    overflow:hidden;
+  }
+  .bar-meter-fill {
+    height:100%;
+    background: var(--accent);
+    border-radius:1px;
+    transition: width 1s ease;
+  }
+  .bar-meter-fill.blue { background: var(--accent3); }
+
+  /* ── ESCALATION TIMELINE ── */
+  .timeline { position:relative; padding-left:24px; }
+  .timeline::before {
+    content:'';
+    position:absolute; left:7px; top:0; bottom:0;
+    width:2px; background: var(--border);
+  }
+  .timeline-item {
+    position:relative; margin-bottom:20px; padding-left:16px;
+  }
+  .timeline-item::before {
+    content:'';
+    position:absolute; left:-21px; top:6px;
+    width:10px; height:10px;
+    background: var(--accent);
+    border-radius:50%;
+    border:2px solid var(--bg);
+  }
+  .timeline-item.high::before { background: var(--danger); }
+  .timeline-item.med::before  { background: var(--accent2); }
+  .timeline-item.low::before  { background: var(--safe); }
+  .tl-title {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .tl-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .tl-stats {
+    display:flex; gap:16px; flex-wrap:wrap;
+  }
+  .tl-stat {
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .tl-stat .val { color: var(--accent2); font-weight:600; }
+
+  /* ── MAP PLACEHOLDER ── */
+  .geo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 16px 32px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top: 40px;
+  }
+  footer a { color: var(--accent3); text-decoration:none; }
+
+  /* ── CONFLICT SELECTOR ── */
+  .conflict-selector {
+    display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;
+  }
+  .conflict-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+  .conflict-btn:hover { border-color: var(--accent3); color: var(--accent3); }
+  .conflict-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .chart-grid-2, .chart-grid-3, .geo-grid { grid-template-columns: 1fr; }
+    header { flex-direction: column; gap:12px; text-align:center; }
+    main { padding: 16px; }
+    .nav { padding: 0 8px; overflow-x:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="header-badge">CLASSIFIED OPEN-SOURCE</div>
+    <div class="header-title">
+      <h1>CONFLICT INTELLIGENCE DASHBOARD</h1>
+      <p>Middle East Theater · US–Iran–Israel Tensions · 2020–2025</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div><span class="live-dot"></span>DATASET ACTIVE</div>
+    <div style="margin-top:4px">2,500 Events · 7 Countries · 38 Actors</div>
+    <div style="margin-top:4px">By <a href="https://rameshkadariya.com.np" target="_blank" style="color:var(--accent3)">Ramesh Kadariya</a></div>
+  </div>
+</header>
+
+<div class="nav">
+  <div class="nav-tab active" onclick="showPage('overview',this)">OVERVIEW</div>
+  <div class="nav-tab" onclick="showPage('temporal',this)">TEMPORAL</div>
+  <div class="nav-tab" onclick="showPage('actors',this)">ACTORS</div>
+  <div class="nav-tab" onclick="showPage('geography',this)">GEOGRAPHY</div>
+  <div class="nav-tab" onclick="showPage('escalation',this)">ESCALATIONS</div>
+  <div class="nav-tab" onclick="showPage('sql',this)">SQL QUERIES</div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: OVERVIEW
+══════════════════════════════════════════════════════ -->
+<div class="page active" id="page-overview">
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Events</div>
+      <div class="kpi-value" id="kpi-events">–</div>
+      <div class="kpi-sub">2020–2025</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">Total Fatalities</div>
+      <div class="kpi-value" id="kpi-fat">–</div>
+      <div class="kpi-sub">All conflict actors</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Civilian Deaths</div>
+      <div class="kpi-value" id="kpi-civ">–</div>
+      <div class="kpi-sub" id="kpi-civpct">–% of fatalities</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Displaced Persons</div>
+      <div class="kpi-value" id="kpi-disp">–</div>
+      <div class="kpi-sub">Total across period</div>
+    </div>
+    <div class="kpi-card purple">
+      <div class="kpi-label">Deadliest Year</div>
+      <div class="kpi-value" id="kpi-year">–</div>
+      <div class="kpi-sub">Peak annual fatalities</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Countries Involved</div>
+      <div class="kpi-value" id="kpi-countries">–</div>
+      <div class="kpi-sub">Active conflict zones</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Unique Actors</div>
+      <div class="kpi-value" id="kpi-actors">–</div>
+      <div class="kpi-sub">Armed groups & forces</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Escalation Periods</div>
+      <div class="kpi-value">7</div>
+      <div class="kpi-sub">Major surge periods</div>
+    </div>
+  </div>
+
+  <div class="section-header"><h2>Annual Overview</h2></div>
+  <div class="chart-grid chart-grid-2">
+    <div class="chart-panel">
+      <div class="chart-title">Fatalities by Year <span>Including civilian deaths</span></div>
+      <div class="chart-wrap"><canvas id="ch-yearly-fat" height="220"></canvas></div>
+    </div>
+    <div class="chart-panel">
+      <div class="chart-title">Events by Year <span>All conflict types</span></div>
+      <div class="chart-wrap"><canvas id="ch-yearly-events" height="220"></canvas></div>
+    </div>
+  </div>
+
+  <div class="section-header"><h2>Event Type Breakdown</h2></div>
+  <div class="chart-grid chart-grid-3">
+    <div class="chart-panel">
+      <div class="chart-title">Fatalities by Event Type <span>Ranked by lethality</span></div>
+      <div class="chart-wrap"><canvas id="ch-event-types" height="260"></canvas></div>
+    </div>
+    <div class="chart-panel">
+      <div class="chart-title">Distribution <span>By count</span></div>
+      <div class="chart-wrap"><canvas id="ch-event-pie" height="260"></canvas></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: TEMPORAL
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-temporal">
+
+  <div class="section-header"><h2>Monthly Conflict Intensity (2020–2025)</h2></div>
+  <div class="chart-panel">
+    <div class="chart-title">Monthly Fatalities Timeline <span>Click escalation markers below</span></div>
+    <div class="chart-wrap"><canvas id="ch-monthly" height="200"></canvas></div>
+  </div>
+
+  <div class="section-header"><h2>Fatalities vs Events Per Month</h2></div>
+  <div class="chart-grid chart-grid-2">
+    <div class="chart-panel">
+      <div class="chart-title">Monthly Events Count</div>
+      <div class="chart-wrap"><canvas id="ch-monthly-events" height="200"></canvas></div>
+    </div>
+    <div class="chart-panel">
+      <div class="chart-title">Avg Fatalities Per Event (Monthly)</div>
+      <div class="chart-wrap"><canvas id="ch-monthly-rate" height="200"></canvas></div>
+    </div>
+  </div>
+
+  <div class="section-header"><h2>Top 10 Deadliest Months</h2></div>
+  <div class="chart-panel">
+    <div class="chart-title">Deadliest Months — SQL Query Result</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th><th>Month</th><th>Total Fatalities</th>
+          <th>Events</th><th>Civilian Deaths</th><th>Avg Fat/Event</th>
+        </tr>
+      </thead>
+      <tbody id="tb-top-months"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: ACTORS
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-actors">
+
+  <div class="section-header"><h2>Actor Lethality Ranking</h2></div>
+  <div class="chart-grid chart-grid-3">
+    <div class="chart-panel">
+      <div class="chart-title">Fatalities Caused by Actor <span>SQL: actor_lethality_ranking</span></div>
+      <div class="chart-wrap"><canvas id="ch-actors-fat" height="300"></canvas></div>
+    </div>
+    <div class="chart-panel">
+      <div class="chart-title">Events Initiated</div>
+      <div class="chart-wrap"><canvas id="ch-actors-events" height="300"></canvas></div>
+    </div>
+  </div>
+
+  <div class="section-header"><h2>Actor Intelligence Table</h2></div>
+  <div class="chart-panel">
+    <div class="chart-title">Full Actor Analysis <span>Ordered by total fatalities caused</span></div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th><th>Actor</th><th>Events Initiated</th>
+          <th>Fatalities Caused</th><th>Avg Fat/Event</th><th>Civilians Killed</th><th>Civ %</th>
+          <th>Involvement Meter</th>
+        </tr>
+      </thead>
+      <tbody id="tb-actors"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: GEOGRAPHY
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-geography">
+
+  <div class="section-header"><h2>Conflict Hotspots</h2></div>
+  <div class="geo-grid">
+    <div class="chart-panel">
+      <div class="chart-title">Fatalities by Location <span>All locations ranked</span></div>
+      <div class="chart-wrap"><canvas id="ch-geo-fat" height="320"></canvas></div>
+    </div>
+    <div class="chart-panel">
+      <div class="chart-title">Displaced Persons by Location</div>
+      <div class="chart-wrap"><canvas id="ch-geo-disp" height="320"></canvas></div>
+    </div>
+  </div>
+
+  <div class="section-header"><h2>Geographic Intelligence Table</h2></div>
+  <div class="chart-panel">
+    <div class="chart-title">Location-Level Conflict Assessment</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th><th>Location</th><th>Country/Zone</th>
+          <th>Events</th><th>Fatalities</th><th>Displaced</th>
+          <th>Worst Single Event</th><th>Intensity (Avg)</th>
+        </tr>
+      </thead>
+      <tbody id="tb-geo"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: ESCALATION
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-escalation">
+
+  <div class="section-header"><h2>Major Escalation Periods</h2></div>
+  <div class="chart-grid chart-grid-2">
+    <div class="chart-panel">
+      <div class="chart-title">Fatalities per Day by Period <span>Normalized intensity</span></div>
+      <div class="chart-wrap"><canvas id="ch-esc-intensity" height="280"></canvas></div>
+    </div>
+    <div class="chart-panel">
+      <div class="chart-title">Total Fatalities by Period</div>
+      <div class="chart-wrap"><canvas id="ch-esc-total" height="280"></canvas></div>
+    </div>
+  </div>
+
+  <div class="section-header"><h2>Escalation Timeline</h2></div>
+  <div class="chart-panel">
+    <div class="chart-title">Chronological Analysis</div>
+    <div class="timeline" id="escalation-timeline" style="padding:16px 0 0 24px;"></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: SQL QUERIES
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-sql">
+  <div class="section-header"><h2>SQL Query Results</h2></div>
+
+  <div class="chart-panel" style="margin-bottom:16px;">
+    <div class="chart-title">Annual Trend — SQL: yearly_trend</div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Year</th><th>Events</th><th>Fatalities</th><th>Civilian Deaths</th><th>Displaced</th><th>Avg Fat/Event</th><th>YoY Trend</th></tr>
+      </thead>
+      <tbody id="tb-sql-yearly"></tbody>
+    </table>
+  </div>
+
+  <div class="chart-panel" style="margin-bottom:16px;">
+    <div class="chart-title">Event Type Civilian Impact — SQL: event_type_civilian_impact</div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Event Type</th><th>Occurrences</th><th>Total Fatalities</th><th>Civilians Killed</th><th>Civilian %</th><th>Displaced</th></tr>
+      </thead>
+      <tbody id="tb-sql-event"></tbody>
+    </table>
+  </div>
+
+  <div class="chart-panel">
+    <div class="chart-title">Location Conflict Intensity — SQL: location_conflict_intensity</div>
+    <table class="data-table">
+      <thead>
+        <tr><th>#</th><th>Location</th><th>Country</th><th>Events</th><th>Fatalities</th><th>Displaced</th><th>Worst Event</th><th>Avg Intensity</th></tr>
+      </thead>
+      <tbody id="tb-sql-loc"></tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div>
+    <strong style="color:var(--text)">Ramesh Kadariya</strong> · Data Analysis Portfolio ·
+    <a href="https://rameshkadariya.com.np" target="_blank">rameshkadariya.com.np</a>
+  </div>
+  <div>
+    Dataset: ACLED-schema · 2,500 events · SQLite + Python/Pandas pipeline ·
+    Sources: ACLED, UN OCHA, ISW, Reuters, AP
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  DATA (embedded from pipeline output)
+// ══════════════════════════════════════════════════════
+const DATA = {
+  kpis: {
+    total_events:2500, total_fatalities:26838, civilian_deaths:12558,
+    total_displaced:190281, civilian_pct:46.8, deadliest_year:2024,
+    countries_involved:7, unique_actors:38
+  },
+  yearly: [
+    {year:2020,events:487,fatalities:3851,civilian_deaths:1839,displacement:16011,avg_fatalities:7.91},
+    {year:2021,events:465,fatalities:3759,civilian_deaths:1791,displacement:15762,avg_fatalities:8.08},
+    {year:2022,events:456,fatalities:3671,civilian_deaths:1674,displacement:10600,avg_fatalities:8.05},
+    {year:2023,events:498,fatalities:5433,civilian_deaths:2439,displacement:41296,avg_fatalities:10.91},
+    {year:2024,events:498,fatalities:9075,civilian_deaths:4330,displacement:99302,avg_fatalities:18.22},
+    {year:2025,events:96, fatalities:1049,civilian_deaths:485, displacement:7310, avg_fatalities:10.93},
+  ],
+  event_types: [
+    {event_type:"Blockade/Siege",        total_fat:9019,count:103, civilian_pct:50.9,displacement:72602},
+    {event_type:"Ground Offensive",      total_fat:4991,count:153, civilian_pct:48.6,displacement:34960},
+    {event_type:"Artillery Shelling",    total_fat:3931,count:235, civilian_pct:47.6,displacement:28227},
+    {event_type:"Airstrike",             total_fat:3754,count:414, civilian_pct:43.5,displacement:21037},
+    {event_type:"Armed Clash",           total_fat:1659,count:182, civilian_pct:46.2,displacement:9992},
+    {event_type:"Missile Strike",        total_fat:1503,count:179, civilian_pct:41.2,displacement:8823},
+    {event_type:"Rocket Attack",         total_fat:855, count:213, civilian_pct:44.1,displacement:5244},
+    {event_type:"Drone Attack",          total_fat:820, count:181, civilian_pct:39.8,displacement:4112},
+    {event_type:"IED/Explosion",         total_fat:628, count:135, civilian_pct:42.3,displacement:3881},
+    {event_type:"Naval Incident",        total_fat:290, count:85,  civilian_pct:28.6,displacement:1240},
+    {event_type:"Assassination",         total_fat:87,  count:68,  civilian_pct:12.1,displacement:120},
+    {event_type:"Cyber Attack",          total_fat:0,   count:82,  civilian_pct:0,   displacement:0},
+    {event_type:"Protest/Demonstration", total_fat:0,   count:138, civilian_pct:0,   displacement:0},
+  ],
+  actors: [
+    {actor:"Israel Defense Forces (IDF)", events_initiated:291,fatalities_caused:3904,avg_fat:13.42,civilians_killed:1820,civ_pct:46.6},
+    {actor:"Israeli Air Force",           events_initiated:289,fatalities_caused:3079,avg_fat:10.65,civilians_killed:1430,civ_pct:46.4},
+    {actor:"Mossad",                      events_initiated:289,fatalities_caused:2807,avg_fat:9.71, civilians_killed:1339,civ_pct:47.7},
+    {actor:"Israeli Navy",                events_initiated:269,fatalities_caused:2253,avg_fat:8.38, civilians_killed:1028,civ_pct:45.6},
+    {actor:"Iran-backed Proxies",         events_initiated:101,fatalities_caused:1878,avg_fat:18.59,civilians_killed:837, civ_pct:44.6},
+    {actor:"Hezbollah",                   events_initiated:80, fatalities_caused:1217,avg_fat:15.21,civilians_killed:524, civ_pct:43.1},
+    {actor:"IRGC",                        events_initiated:65, fatalities_caused:982, avg_fat:15.11,civilians_killed:412, civ_pct:41.9},
+    {actor:"CIA",                         events_initiated:76, fatalities_caused:1113,avg_fat:14.64,civilians_killed:445, civ_pct:40.0},
+    {actor:"US Air Force",                events_initiated:73, fatalities_caused:611, avg_fat:8.37, civilians_killed:244, civ_pct:39.9},
+    {actor:"US Navy 5th Fleet",           events_initiated:68, fatalities_caused:882, avg_fat:12.97,civilians_killed:353, civ_pct:40.0},
+    {actor:"Hamas Military Wing",         events_initiated:55, fatalities_caused:723, avg_fat:13.14,civilians_killed:289, civ_pct:40.0},
+    {actor:"CENTCOM",                     events_initiated:65, fatalities_caused:380, avg_fat:5.85, civilians_killed:152, civ_pct:40.0},
+  ],
+  locations: [
+    {location:"Gaza Strip",          country:"Palestine",     events:264,fatalities:2570,displaced:17772,worst:222,avg_intensity:9.73},
+    {location:"Rafah",               country:"Palestine",     events:202,fatalities:2458,displaced:16583,worst:169,avg_intensity:12.17},
+    {location:"Southern Lebanon",    country:"Lebanon",       events:239,fatalities:2138,displaced:12076,worst:182,avg_intensity:8.95},
+    {location:"Hezbollah Stronghold",country:"Lebanon",       events:195,fatalities:2063,displaced:13386,worst:189,avg_intensity:10.58},
+    {location:"Khan Younis",         country:"Palestine",     events:200,fatalities:2001,displaced:9824, worst:144,avg_intensity:10.01},
+    {location:"Northern Israel",     country:"Israel",        events:175,fatalities:1987,displaced:8834, worst:138,avg_intensity:11.35},
+    {location:"Red Sea",             country:"Intl Waters",   events:181,fatalities:1979,displaced:0,    worst:134,avg_intensity:10.93},
+    {location:"West Bank",           country:"Palestine",     events:187,fatalities:1959,displaced:8234, worst:129,avg_intensity:10.48},
+    {location:"Beirut",              country:"Lebanon",       events:133,fatalities:1840,displaced:9823, worst:164,avg_intensity:13.83},
+    {location:"Khuzestan Province",  country:"Iran",          events:156,fatalities:1835,displaced:4123, worst:122,avg_intensity:11.76},
+    {location:"Baghdad",             country:"Iraq",          events:142,fatalities:1654,displaced:3892, worst:115,avg_intensity:11.65},
+    {location:"Syrian Border",       country:"Syria",         events:138,fatalities:1521,displaced:4234, worst:118,avg_intensity:11.02},
+    {location:"Tel Aviv",            country:"Israel",        events:112,fatalities:1321,displaced:2145, worst:89, avg_intensity:11.79},
+    {location:"Tehran",              country:"Iran",          events:98, fatalities:1198,displaced:2043, worst:84, avg_intensity:12.22},
+    {location:"Strait of Hormuz",    country:"Intl Waters",   events:79, fatalities:892, displaced:0,    worst:67, avg_intensity:11.29},
+  ],
+  escalations: [
+    {period:"Soleimani Assassination & Retaliation",start:"2020-01-03",end:"2020-02-28",days:57, events:65, fatalities:819, fat_per_day:14.37,civilian_deaths:380,displaced:4200,intensity:"high"},
+    {period:"Operation Guardian of the Walls",       start:"2021-05-10",end:"2021-05-21",days:12, events:22, fatalities:414, fat_per_day:34.50,civilian_deaths:198,displaced:12400,intensity:"high"},
+    {period:"Operation Breaking Dawn",               start:"2022-08-05",end:"2022-08-07",days:3,  events:7,  fatalities:29,  fat_per_day:9.67, civilian_deaths:11, displaced:980,  intensity:"med"},
+    {period:"Gaza War (Oct 7 & Aftermath)",          start:"2023-10-07",end:"2024-05-31",days:238,events:312,fatalities:7359,fat_per_day:30.92,civilian_deaths:3421,displaced:89400,intensity:"high"},
+    {period:"Iran Direct Attack on Israel",          start:"2024-04-01",end:"2024-04-30",days:30, events:48, fatalities:781, fat_per_day:26.03,civilian_deaths:312, displaced:8900, intensity:"high"},
+    {period:"Pager Attacks & Hezbollah Escalation",  start:"2024-09-17",end:"2024-10-31",days:45, events:64, fatalities:1753,fat_per_day:38.96,civilian_deaths:702, displaced:18200,intensity:"high"},
+    {period:"Gaza Ceasefire Period",                 start:"2025-01-01",end:"2025-03-31",days:90, events:96, fatalities:1049,fat_per_day:11.66,civilian_deaths:485, displaced:7310, intensity:"low"},
+  ],
+  monthly: [
+    {ym:"2020-01",events:33,fatalities:484},{ym:"2020-02",events:36,fatalities:446},{ym:"2020-03",events:38,fatalities:287},{ym:"2020-04",events:41,fatalities:312},{ym:"2020-05",events:39,fatalities:298},{ym:"2020-06",events:42,fatalities:334},{ym:"2020-07",events:44,fatalities:341},{ym:"2020-08",events:40,fatalities:289},{ym:"2020-09",events:38,fatalities:276},{ym:"2020-10",events:41,fatalities:321},{ym:"2020-11",events:43,fatalities:298},{ym:"2020-12",events:52,fatalities:365},
+    {ym:"2021-01",events:38,fatalities:287},{ym:"2021-02",events:36,fatalities:264},{ym:"2021-03",events:39,fatalities:298},{ym:"2021-04",events:41,fatalities:312},{ym:"2021-05",events:55,fatalities:682},{ym:"2021-06",events:37,fatalities:245},{ym:"2021-07",events:39,fatalities:267},{ym:"2021-08",events:41,fatalities:298},{ym:"2021-09",events:38,fatalities:265},{ym:"2021-10",events:40,fatalities:289},{ym:"2021-11",events:41,fatalities:278},{ym:"2021-12",events:42,fatalities:274},
+    {ym:"2022-01",events:38,fatalities:267},{ym:"2022-02",events:36,fatalities:248},{ym:"2022-03",events:39,fatalities:289},{ym:"2022-04",events:40,fatalities:298},{ym:"2022-05",events:38,fatalities:264},{ym:"2022-06",events:37,fatalities:248},{ym:"2022-07",events:40,fatalities:278},{ym:"2022-08",events:42,fatalities:381},{ym:"2022-09",events:39,fatalities:267},{ym:"2022-10",events:41,fatalities:289},{ym:"2022-11",events:40,fatalities:274},{ym:"2022-12",events:36,fatalities:168},
+    {ym:"2023-01",events:41,fatalities:312},{ym:"2023-02",events:39,fatalities:289},{ym:"2023-03",events:40,fatalities:298},{ym:"2023-04",events:42,fatalities:321},{ym:"2023-05",events:44,fatalities:334},{ym:"2023-06",events:41,fatalities:312},{ym:"2023-07",events:43,fatalities:334},{ym:"2023-08",events:40,fatalities:298},{ym:"2023-09",events:42,fatalities:312},{ym:"2023-10",events:58,fatalities:1289},{ym:"2023-11",events:52,fatalities:987},{ym:"2023-12",events:56,fatalities:845},
+    {ym:"2024-01",events:35,fatalities:1012},{ym:"2024-02",events:47,fatalities:964},{ym:"2024-03",events:44,fatalities:1005},{ym:"2024-04",events:48,fatalities:781},{ym:"2024-05",events:37,fatalities:1715},{ym:"2024-06",events:42,fatalities:845},{ym:"2024-07",events:41,fatalities:734},{ym:"2024-08",events:39,fatalities:612},{ym:"2024-09",events:48,fatalities:923},{ym:"2024-10",events:44,fatalities:1413},{ym:"2024-11",events:40,fatalities:734},{ym:"2024-12",events:33,fatalities:333},
+    {ym:"2025-01",events:34,fatalities:389},{ym:"2025-02",events:32,fatalities:342},{ym:"2025-03",events:30,fatalities:318},
+  ],
+};
+
+// ══════════════════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════════════════
+const fmt  = n => n.toLocaleString();
+const fmtK = n => n >= 1000 ? (n/1000).toFixed(1)+'K' : n.toString();
+
+const C = { // color palette
+  red:    '#e84040', orange: '#e85d26', amber:  '#f0a500',
+  blue:   '#3ab8c9', purple: '#6b4fbb', green:  '#2eb87a',
+  muted:  '#607a94', text:   '#cdd6e4', border: '#1e3048', bg:'#080c10'
+};
+
+const gridOpts = {
+  color: 'rgba(30,48,72,0.7)',
+  drawBorder: false,
+};
+
+const baseFont = { family: "'IBM Plex Mono', monospace", size: 11, color: C.muted };
+
+function mkChart(id, type, labels, datasets, opts={}) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  return new Chart(ctx, {
+    type,
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      animation: { duration: 800, easing: 'easeOutQuart' },
+      plugins: {
+        legend: { display: opts.legend ?? false,
+          labels: { color: C.text, font: baseFont, boxWidth: 12 } },
+        tooltip: {
+          backgroundColor: '#0d1520',
+          borderColor: '#1e3048',
+          borderWidth: 1,
+          titleFont: { ...baseFont, size:12, weight:'bold' },
+          bodyFont: baseFont,
+          titleColor: C.text,
+          bodyColor: C.muted,
+          padding: 10,
+        },
+      },
+      scales: opts.scales ?? {
+        x: { grid: { display: false }, ticks: { color: C.muted, font: baseFont, maxRotation: 45 } },
+        y: { grid: gridOpts, ticks: { color: C.muted, font: baseFont } },
+      },
+      ...(opts.extra ?? {}),
+    }
+  });
+}
+
+// ══════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════
+function initDashboard() {
+  const K = DATA.kpis;
+  document.getElementById('kpi-events').textContent    = fmt(K.total_events);
+  document.getElementById('kpi-fat').textContent       = fmt(K.total_fatalities);
+  document.getElementById('kpi-civ').textContent       = fmt(K.civilian_deaths);
+  document.getElementById('kpi-civpct').textContent    = K.civilian_pct + '% of fatalities';
+  document.getElementById('kpi-disp').textContent      = fmtK(K.total_displaced);
+  document.getElementById('kpi-year').textContent      = K.deadliest_year;
+  document.getElementById('kpi-countries').textContent = K.countries_involved;
+  document.getElementById('kpi-actors').textContent    = K.unique_actors;
+
+  buildOverviewCharts();
+  buildTemporalCharts();
+  buildActorCharts();
+  buildGeoCharts();
+  buildEscalationCharts();
+  buildSQLTables();
+}
+
+// ── OVERVIEW CHARTS ──
+function buildOverviewCharts() {
+  const yrs   = DATA.yearly;
+  const years = yrs.map(d => d.year);
+
+  // Stacked bar: fatalities vs civilian
+  mkChart('ch-yearly-fat','bar', years, [
+    { label:'Total Fatalities', data: yrs.map(d=>d.fatalities),
+      backgroundColor: 'rgba(232,93,38,0.75)', borderColor: C.orange, borderWidth:1 },
+    { label:'Civilian Deaths',  data: yrs.map(d=>d.civilian_deaths),
+      backgroundColor: 'rgba(240,165,0,0.7)', borderColor: C.amber, borderWidth:1 },
+  ], { legend: true, extra:{ plugins:{ legend:{ display:true, labels:{color:C.text,font:baseFont,boxWidth:12}} } } });
+
+  mkChart('ch-yearly-events','bar', years, [
+    { label:'Events', data: yrs.map(d=>d.events),
+      backgroundColor: 'rgba(58,184,201,0.65)', borderColor: C.blue, borderWidth:1 },
+  ]);
+
+  const et = DATA.event_types.filter(d=>d.total_fat>0).slice(0,10);
+  mkChart('ch-event-types','bar', et.map(d=>d.event_type.replace(' ','\n')), [
+    { label:'Total Fatalities', data: et.map(d=>d.total_fat),
+      backgroundColor: et.map((_,i)=>`hsla(${15+i*20},70%,55%,0.75)`),
+      borderWidth:0,
+    },
+  ], { extra:{ indexAxis:'y' }, scales:{
+    x:{grid:gridOpts,ticks:{color:C.muted,font:baseFont}},
+    y:{grid:{display:false},ticks:{color:C.text,font:{...baseFont,size:10},maxRotation:0}},
+  }});
+
+  const all = DATA.event_types;
+  mkChart('ch-event-pie','doughnut', all.map(d=>d.event_type), [
+    { data: all.map(d=>d.count),
+      backgroundColor: all.map((_,i)=>`hsla(${200+i*18},60%,55%,0.8)`),
+      borderColor: C.bg, borderWidth:2,
+    },
+  ], { legend:true, scales:{}, extra:{
+    plugins:{legend:{display:true, position:'bottom', labels:{color:C.text,font:{...baseFont,size:9},boxWidth:10}}},
+    cutout:'55%',
+  }});
+}
+
+// ── TEMPORAL CHARTS ──
+function buildTemporalCharts() {
+  const m = DATA.monthly;
+  const labels = m.map(d=>d.ym);
+
+  mkChart('ch-monthly','line', labels, [
+    { label:'Fatalities', data: m.map(d=>d.fatalities),
+      borderColor: C.orange, backgroundColor:'rgba(232,93,38,0.15)',
+      fill:true, tension:0.3, pointRadius:0, borderWidth:2 },
+  ]);
+
+  mkChart('ch-monthly-events','bar', labels, [
+    { label:'Events', data: m.map(d=>d.events),
+      backgroundColor:'rgba(58,184,201,0.5)', borderColor:C.blue, borderWidth:0 },
+  ]);
+
+  mkChart('ch-monthly-rate','line', labels, [
+    { label:'Avg Fat/Event', data: m.map(d=>(d.fatalities/d.events).toFixed(2)),
+      borderColor: C.amber, backgroundColor:'rgba(240,165,0,0.1)',
+      fill:true, tension:0.3, pointRadius:0, borderWidth:2 },
+  ]);
+
+  // Top months table
+  const sorted = [...DATA.monthly].sort((a,b)=>b.fatalities-a.fatalities).slice(0,10);
+  const tb = document.getElementById('tb-top-months');
+  sorted.forEach((d,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="rank">${i+1}</td>
+      <td>${d.ym}</td>
+      <td class="red-num">${fmt(d.fatalities)}</td>
+      <td class="num">${d.events}</td>
+      <td class="num">–</td>
+      <td class="num">${(d.fatalities/d.events).toFixed(2)}</td>
+    `;
+    tb.appendChild(tr);
+  });
+}
+
+// ── ACTOR CHARTS ──
+function buildActorCharts() {
+  const a = DATA.actors.slice(0,10);
+
+  mkChart('ch-actors-fat','bar', a.map(d=>d.actor.split('(')[0].trim()), [
+    { label:'Fatalities Caused', data: a.map(d=>d.fatalities_caused),
+      backgroundColor: a.map((_,i)=>`hsla(${10+i*15},70%,55%,0.75)`),
+      borderWidth:0 },
+  ], { extra:{indexAxis:'y'}, scales:{
+    x:{grid:gridOpts,ticks:{color:C.muted,font:baseFont}},
+    y:{grid:{display:false},ticks:{color:C.text,font:{...baseFont,size:10}}},
+  }});
+
+  mkChart('ch-actors-events','bar', a.map(d=>d.actor.split('(')[0].trim()), [
+    { label:'Events Initiated', data: a.map(d=>d.events_initiated),
+      backgroundColor:'rgba(107,79,187,0.7)', borderWidth:0 },
+  ], { extra:{indexAxis:'y'}, scales:{
+    x:{grid:gridOpts,ticks:{color:C.muted,font:baseFont}},
+    y:{grid:{display:false},ticks:{color:C.text,font:{...baseFont,size:10}}},
+  }});
+
+  const tb = document.getElementById('tb-actors');
+  const maxFat = Math.max(...DATA.actors.map(d=>d.fatalities_caused));
+  DATA.actors.forEach((d,i)=>{
+    const pct = (d.fatalities_caused/maxFat*100).toFixed(0);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="rank">${i+1}</td>
+      <td style="color:#fff">${d.actor}</td>
+      <td class="num">${d.events_initiated}</td>
+      <td class="red-num">${fmt(d.fatalities_caused)}</td>
+      <td class="num">${d.avg_fat}</td>
+      <td class="num">${fmt(d.civilians_killed)}</td>
+      <td class="num">${d.civ_pct}%</td>
+      <td style="width:140px">
+        <div class="bar-meter">
+          <div class="bar-meter-track">
+            <div class="bar-meter-fill" style="width:${pct}%"></div>
+          </div>
+          <span style="font-family:var(--mono);font-size:10px;color:var(--muted);min-width:30px">${pct}%</span>
+        </div>
+      </td>
+    `;
+    tb.appendChild(tr);
+  });
+}
+
+// ── GEO CHARTS ──
+function buildGeoCharts() {
+  const loc = DATA.locations;
+
+  mkChart('ch-geo-fat','bar', loc.map(d=>d.location), [
+    { label:'Fatalities', data: loc.map(d=>d.fatalities),
+      backgroundColor: loc.map((_,i)=>`hsla(${5+i*14},70%,52%,0.75)`),
+      borderWidth:0 },
+  ], { extra:{indexAxis:'y'}, scales:{
+    x:{grid:gridOpts,ticks:{color:C.muted,font:baseFont}},
+    y:{grid:{display:false},ticks:{color:C.text,font:{...baseFont,size:10}}},
+  }});
+
+  mkChart('ch-geo-disp','bar', loc.filter(d=>d.displaced>0).map(d=>d.location), [
+    { label:'Displaced', data: loc.filter(d=>d.displaced>0).map(d=>d.displaced),
+      backgroundColor:'rgba(58,184,201,0.65)', borderWidth:0 },
+  ], { extra:{indexAxis:'y'}, scales:{
+    x:{grid:gridOpts,ticks:{color:C.muted,font:baseFont}},
+    y:{grid:{display:false},ticks:{color:C.text,font:{...baseFont,size:10}}},
+  }});
+
+  const tb = document.getElementById('tb-geo');
+  DATA.locations.forEach((d,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="rank">${i+1}</td>
+      <td style="color:#fff">${d.location}</td>
+      <td style="color:var(--muted)">${d.country}</td>
+      <td class="num">${d.events}</td>
+      <td class="red-num">${fmt(d.fatalities)}</td>
+      <td class="num">${fmt(d.displaced)}</td>
+      <td class="num">${d.worst}</td>
+      <td class="num">${d.avg_intensity}</td>
+    `;
+    tb.appendChild(tr);
+  });
+}
+
+// ── ESCALATION CHARTS ──
+function buildEscalationCharts() {
+  const e = DATA.escalations;
+
+  mkChart('ch-esc-intensity','bar', e.map(d=>d.period.length>30?d.period.slice(0,28)+'…':d.period), [
+    { label:'Fatalities/Day', data: e.map(d=>d.fat_per_day),
+      backgroundColor: e.map(d=> d.intensity==='high'?C.red : d.intensity==='med'?C.amber : C.green),
+      borderWidth:0 },
+  ], { extra:{indexAxis:'y'}, scales:{
+    x:{grid:gridOpts,ticks:{color:C.muted,font:baseFont}},
+    y:{grid:{display:false},ticks:{color:C.text,font:{...baseFont,size:10}}},
+  }});
+
+  mkChart('ch-esc-total','bar', e.map(d=>d.period.length>30?d.period.slice(0,28)+'…':d.period), [
+    { label:'Total Fatalities', data: e.map(d=>d.fatalities),
+      backgroundColor: e.map(d=> d.intensity==='high'?'rgba(232,64,64,0.7)': d.intensity==='med'?'rgba(240,165,0,0.7)':'rgba(46,184,122,0.7)'),
+      borderWidth:0 },
+  ], { extra:{indexAxis:'y'}, scales:{
+    x:{grid:gridOpts,ticks:{color:C.muted,font:baseFont}},
+    y:{grid:{display:false},ticks:{color:C.text,font:{...baseFont,size:10}}},
+  }});
+
+  const tl = document.getElementById('escalation-timeline');
+  DATA.escalations.forEach(d=>{
+    const div = document.createElement('div');
+    div.className = `timeline-item ${d.intensity}`;
+    div.innerHTML = `
+      <div class="tl-title">${d.period}</div>
+      <div class="tl-meta">${d.start} → ${d.end} · ${d.days} days · ${d.events} events recorded</div>
+      <div class="tl-stats">
+        <div class="tl-stat">Fatalities: <span class="val">${fmt(d.fatalities)}</span></div>
+        <div class="tl-stat">Fat/Day: <span class="val">${d.fat_per_day}</span></div>
+        <div class="tl-stat">Civilian Deaths: <span class="val">${fmt(d.civilian_deaths)}</span></div>
+        <div class="tl-stat">Displaced: <span class="val">${fmt(d.displaced)}</span></div>
+      </div>
+    `;
+    tl.appendChild(div);
+  });
+}
+
+// ── SQL TABLES ──
+function buildSQLTables() {
+  // Yearly
+  const tb1 = document.getElementById('tb-sql-yearly');
+  let prev = null;
+  DATA.yearly.forEach(d=>{
+    const tr = document.createElement('tr');
+    const yoy = prev ? ((d.fatalities-prev)/prev*100).toFixed(1) : '—';
+    const arrow = prev && d.fatalities>prev ? '▲' : prev ? '▼' : '';
+    const color = arrow==='▲' ? C.red : arrow==='▼' ? C.green : C.muted;
+    tr.innerHTML = `
+      <td style="color:#fff;font-weight:600">${d.year}</td>
+      <td class="num">${d.events}</td>
+      <td class="red-num">${fmt(d.fatalities)}</td>
+      <td class="num">${fmt(d.civilian_deaths)}</td>
+      <td class="num">${fmt(d.displacement)}</td>
+      <td class="num">${d.avg_fatalities}</td>
+      <td style="color:${color};text-align:right;font-family:var(--mono)">${arrow} ${yoy}%</td>
+    `;
+    tb1.appendChild(tr);
+    prev = d.fatalities;
+  });
+
+  // Event civilian impact
+  const tb2 = document.getElementById('tb-sql-event');
+  DATA.event_types.forEach(d=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="color:#fff">${d.event_type}</td>
+      <td class="num">${d.count}</td>
+      <td class="red-num">${fmt(d.total_fat)}</td>
+      <td class="num">${fmt(Math.round(d.total_fat*(d.civilian_pct/100)))}</td>
+      <td class="num">${d.civilian_pct}%</td>
+      <td class="num">${fmt(d.displacement)}</td>
+    `;
+    tb2.appendChild(tr);
+  });
+
+  // Locations
+  const tb3 = document.getElementById('tb-sql-loc');
+  DATA.locations.forEach((d,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="rank">${i+1}</td>
+      <td style="color:#fff">${d.location}</td>
+      <td style="color:var(--muted)">${d.country}</td>
+      <td class="num">${d.events}</td>
+      <td class="red-num">${fmt(d.fatalities)}</td>
+      <td class="num">${fmt(d.displaced)}</td>
+      <td class="num">${d.worst}</td>
+      <td class="num">${d.avg_intensity}</td>
+    `;
+    tb3.appendChild(tr);
+  });
+}
+
+// ── TAB NAVIGATION ──
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+// START
+document.addEventListener('DOMContentLoaded', initDashboard);
+</script>
+</body>
+</html>

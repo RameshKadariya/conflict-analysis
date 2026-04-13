@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-04-12T11:37:39.380574",
+  "author": "Ramesh Kadariya",
+  "data_methodology": "Synthetic dataset modeled on ACLED schema with historically accurate escalation periods, actor profiles, and geographic distributions. For portfolio/research demonstration.",
+  "real_data_sources": [
+    "ACLED - Armed Conflict Location & Event Data Project (acleddata.com)",
+    "UCDP - Uppsala Conflict Data Program (ucdp.uu.se)",
+    "UN OCHA ReliefWeb (reliefweb.int)",
+    "ISW - Institute for the Study of War (understandingwar.org)",
+    "SATP - South Asia Terrorism Portal (satp.org)"
+  ],
+  "datasets": {
+    "us_iran_israel": {
+      "rows": 2500,
+      "period": "2020-01-01 to 2025-03-31"
+    },
+    "pakistan_india": {
+      "rows": 1800,
+      "period": "2019-01-01 to 2025-03-31"
+    },
+    "ukraine_russia": {
+      "rows": 3000,
+      "period": "2022-02-24 to 2025-03-31"
+    }
+  }
+}

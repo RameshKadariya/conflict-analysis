@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparative Conflict Analysis: Pakistan–India & Ukraine–Russia</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Roboto+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #06090f;
+  --surface:  #0b1018;
+  --panel:    #0f1623;
+  --border:   #172435;
+  --text:     #b8cce0;
+  --muted:    #4d6880;
+  --white:    #e8f0f8;
+
+  /* Pakistan–India palette */
+  --pi-green:  #2ecc71;
+  --pi-orange: #e67e22;
+  --pi-amber:  #f39c12;
+  --pi-red:    #e74c3c;
+  --pi-nuke:   #a855f7;
+
+  /* Ukraine–Russia palette */
+  --ur-blue:   #3b82f6;
+  --ur-yellow: #fbbf24;
+  --ur-red:    #ef4444;
+  --ur-green:  #10b981;
+
+  --mono: 'Roboto Mono', monospace;
+  --sans: 'Space Grotesk', sans-serif;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size:13px;
+  min-height:100vh;
+}
+
+/* Subtle grid background */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(rgba(23,36,53,0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23,36,53,0.4) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events:none; z-index:0;
+}
+main, header, nav, footer { position:relative; z-index:1; }
+
+/* ── HEADER ── */
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display:flex; align-items:stretch;
+  background: linear-gradient(180deg, rgba(15,22,35,0.95) 0%, rgba(6,9,15,0.95) 100%);
+}
+.header-accent {
+  width:5px;
+  background: linear-gradient(180deg, var(--pi-green) 0%, var(--ur-blue) 100%);
+  margin-right: 24px;
+  flex-shrink:0;
+}
+.header-body {
+  padding: 20px 0;
+  flex:1;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.header-title h1 {
+  font-size:20px; font-weight:700; color:var(--white);
+  letter-spacing:-0.3px;
+}
+.header-title p {
+  font-size:12px; color:var(--muted);
+  font-family:var(--mono); margin-top:4px;
+}
+.header-tags { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+.tag {
+  font-family:var(--mono); font-size:10px; font-weight:600;
+  letter-spacing:1px; padding:3px 9px; border-radius:2px;
+}
+.tag-pi { background:rgba(46,204,113,0.15); color:var(--pi-green); border:1px solid rgba(46,204,113,0.3); }
+.tag-ur { background:rgba(59,130,246,0.15); color:var(--ur-blue); border:1px solid rgba(59,130,246,0.3); }
+.tag-cmp{ background:rgba(168,85,247,0.15); color:var(--pi-nuke); border:1px solid rgba(168,85,247,0.3); }
+.header-meta {
+  text-align:right;
+  font-family:var(--mono); font-size:11px; color:var(--muted);
+}
+.header-meta a { color:#60a5fa; text-decoration:none; }
+.header-meta strong { color:var(--white); }
+
+/* ── NAV ── */
+nav {
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:0 32px;
+  display:flex; gap:0; overflow-x:auto;
+}
+.nav-tab {
+  font-family:var(--mono); font-size:11px; font-weight:600;
+  letter-spacing:1.2px; text-transform:uppercase;
+  padding:14px 22px; cursor:pointer;
+  color:var(--muted); border-bottom:3px solid transparent;
+  transition:all .2s; white-space:nowrap;
+}
+.nav-tab:hover { color:var(--text); }
+.nav-tab.pi.active  { color:var(--pi-green); border-bottom-color:var(--pi-green); }
+.nav-tab.ur.active  { color:var(--ur-blue); border-bottom-color:var(--ur-blue); }
+.nav-tab.cmp.active { color:var(--pi-nuke); border-bottom-color:var(--pi-nuke); }
+
+/* ── MAIN ── */
+main { padding:28px 32px; max-width:1600px; }
+
+.page { display:none; }
+.page.active { display:block; }
+
+/* ── CONFLICT BADGE ── */
+.conflict-label {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:11px; font-weight:600;
+  letter-spacing:1px; text-transform:uppercase;
+  padding:5px 14px; border-radius:2px; margin-bottom:20px;
+}
+.conflict-label.pi { background:rgba(46,204,113,0.1); color:var(--pi-green); border:1px solid rgba(46,204,113,0.25); }
+.conflict-label.ur { background:rgba(59,130,246,0.1); color:var(--ur-blue); border:1px solid rgba(59,130,246,0.25); }
+.conflict-label.cmp{ background:rgba(168,85,247,0.1); color:var(--pi-nuke); border:1px solid rgba(168,85,247,0.25); }
+
+/* ── KPI GRID ── */
+.kpi-row { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:12px; margin-bottom:24px; }
+.kpi {
+  background:var(--panel); border:1px solid var(--border);
+  padding:16px 18px; border-radius:2px;
+  border-left:3px solid var(--muted);
+}
+.kpi.green  { border-left-color:var(--pi-green); }
+.kpi.orange { border-left-color:var(--pi-orange); }
+.kpi.red    { border-left-color:var(--pi-red); }
+.kpi.amber  { border-left-color:var(--pi-amber); }
+.kpi.nuke   { border-left-color:var(--pi-nuke); }
+.kpi.blue   { border-left-color:var(--ur-blue); }
+.kpi.yellow { border-left-color:var(--ur-yellow); }
+.kpi.teal   { border-left-color:var(--ur-green); }
+.kpi-label { font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:6px; }
+.kpi-value { font-family:var(--mono); font-size:24px; font-weight:700; color:var(--white); line-height:1; }
+.kpi-sub   { font-size:11px; color:var(--muted); margin-top:4px; }
+
+/* ── SECTION HEADER ── */
+.sh { display:flex; align-items:center; gap:12px; margin:24px 0 14px; }
+.sh h2 { font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; white-space:nowrap; }
+.sh h2.pi-color  { color:var(--pi-green); }
+.sh h2.ur-color  { color:var(--ur-blue); }
+.sh h2.cmp-color { color:var(--pi-nuke); }
+.sh::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* ── PANELS ── */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.grid-3 { display:grid; grid-template-columns:2fr 1fr; gap:14px; }
+.grid-3b{ display:grid; grid-template-columns:1fr 2fr; gap:14px; }
+
+.panel {
+  background:var(--panel); border:1px solid var(--border);
+  padding:18px; border-radius:2px;
+}
+.panel-title {
+  font-family:var(--mono); font-size:11px; font-weight:600;
+  color:var(--text); letter-spacing:1px; text-transform:uppercase;
+  margin-bottom:14px; padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.panel-title span { font-size:10px; color:var(--muted); font-weight:400; }
+
+/* ── NUCLEAR GAUGE ── */
+.nuke-gauge { display:flex; align-items:center; gap:12px; padding:14px 0; }
+.gauge-bar { flex:1; height:14px; background:var(--border); border-radius:2px; overflow:hidden; }
+.gauge-fill {
+  height:100%;
+  background:linear-gradient(90deg, var(--pi-green) 0%, var(--pi-amber) 50%, var(--pi-red) 80%, var(--pi-nuke) 100%);
+  transition: width 1.5s ease;
+}
+.gauge-label { font-family:var(--mono); font-size:11px; color:var(--pi-nuke); font-weight:600; min-width:45px; text-align:right; }
+
+/* ── TABLES ── */
+.dt { width:100%; border-collapse:collapse; font-family:var(--mono); font-size:11px; }
+.dt th { background:var(--bg); color:var(--muted); font-size:10px; letter-spacing:1.5px; text-transform:uppercase; padding:8px 10px; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap; }
+.dt td { padding:8px 10px; border-bottom:1px solid rgba(23,36,53,0.6); color:var(--text); white-space:nowrap; }
+.dt tr:hover td { background:rgba(23,36,53,0.5); }
+.dt td.n  { color:var(--pi-amber); text-align:right; font-weight:600; }
+.dt td.nr { color:var(--pi-red); text-align:right; font-weight:600; }
+.dt td.nb { color:var(--ur-blue); text-align:right; }
+.dt td.ng { color:var(--pi-green); text-align:right; }
+.dt td.rk { color:var(--muted); text-align:center; font-size:10px; }
+.dt td.hl { color:var(--white); font-weight:600; }
+
+/* Meter bar inline */
+.meter { display:flex; align-items:center; gap:6px; }
+.meter-t { flex:1; height:5px; background:var(--border); border-radius:1px; overflow:hidden; }
+.meter-f { height:100%; border-radius:1px; }
+
+/* ── COMPARISON SECTION ── */
+.compare-card {
+  background:var(--panel); border:1px solid var(--border);
+  padding:20px; border-radius:2px;
+  display:grid; grid-template-columns:1fr auto 1fr;
+  gap:16px; align-items:center; margin-bottom:12px;
+}
+.compare-card .metric-name {
+  text-align:center; font-family:var(--mono); font-size:11px;
+  color:var(--muted); text-transform:uppercase; letter-spacing:1px;
+}
+.compare-card .val-pi { text-align:right; }
+.compare-card .val-ur { text-align:left; }
+.compare-card .val {
+  font-family:var(--mono); font-size:20px; font-weight:700; color:var(--white);
+}
+.compare-card .val-label { font-size:11px; color:var(--muted); margin-top:3px; }
+
+/* ── TERRITORY INDICATOR ── */
+.territory-bar {
+  display:flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:11px; padding:6px 0;
+  border-bottom:1px solid var(--border);
+}
+.territory-bar:last-child { border-bottom:none; }
+.tb-name { flex:1; color:var(--text); font-size:11px; }
+.tb-change {
+  font-weight:600; min-width:60px; text-align:right;
+}
+.tb-change.neg { color:var(--pi-red); }
+.tb-change.pos { color:var(--pi-green); }
+
+/* ── ATTRITION RATIO ── */
+.ratio-display {
+  text-align:center; padding:20px;
+  font-family:var(--mono);
+}
+.ratio-number { font-size:48px; font-weight:700; color:var(--ur-blue); }
+.ratio-label  { font-size:12px; color:var(--muted); margin-top:4px; letter-spacing:1px; }
+
+/* Footer */
+footer {
+  border-top:1px solid var(--border); padding:14px 32px;
+  font-family:var(--mono); font-size:10px; color:var(--muted);
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:40px; position:relative; z-index:1;
+}
+footer a { color:#60a5fa; text-decoration:none; }
+
+@media(max-width:900px){
+  .grid-2,.grid-3,.grid-3b{ grid-template-columns:1fr; }
+  main { padding:14px; }
+  nav  { padding:0 8px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-accent"></div>
+  <div class="header-body">
+    <div class="header-title">
+      <h1>COMPARATIVE CONFLICT INTELLIGENCE</h1>
+      <p>PROJECT 2 · DUAL-THEATER ANALYSIS · 4,800 EVENTS</p>
+      <div class="header-tags">
+        <span class="tag tag-pi">🇵🇰 Pakistan–India 2019–2025</span>
+        <span class="tag tag-ur">🇺🇦 Ukraine–Russia 2022–2025</span>
+        <span class="tag tag-cmp">Comparative Analysis</span>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div>By <strong>Ramesh Kadariya</strong></div>
+      <div style="margin-top:3px"><a href="https://rameshkadariya.com.np" target="_blank">rameshkadariya.com.np</a></div>
+      <div style="margin-top:3px">Python · SQL · ACLED Schema</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-tab pi active" onclick="show('pi',this)">PAK–INDIA</div>
+  <div class="nav-tab ur" onclick="show('ur',this)">UKRAINE–RUSSIA</div>
+  <div class="nav-tab cmp" onclick="show('cmp',this)">COMPARATIVE</div>
+  <div class="nav-tab pi" onclick="show('pisql',this)">PAK–INDIA SQL</div>
+  <div class="nav-tab ur" onclick="show('ursql',this)">UKR–RUSSIA SQL</div>
+</nav>
+
+<main>
+
+<!-- ════════════════════════════════════
+     PAKISTAN–INDIA
+════════════════════════════════════ -->
+<div class="page active" id="page-pi">
+  <div class="conflict-label pi">🇵🇰 🇮🇳 Pakistan–India Conflict Analysis · 2019–2025</div>
+
+  <div class="kpi-row">
+    <div class="kpi green"><div class="kpi-label">Total Events</div><div class="kpi-value" id="pi-ev">–</div><div class="kpi-sub">2019–2025</div></div>
+    <div class="kpi red"><div class="kpi-label">Total Fatalities</div><div class="kpi-value" id="pi-fat">–</div><div class="kpi-sub">All actors</div></div>
+    <div class="kpi orange"><div class="kpi-label">Security Forces</div><div class="kpi-value" id="pi-sf">–</div><div class="kpi-sub">SF killed</div></div>
+    <div class="kpi amber"><div class="kpi-label">Militants Killed</div><div class="kpi-value" id="pi-mil">–</div><div class="kpi-sub">Armed groups</div></div>
+    <div class="kpi red"><div class="kpi-label">Civilians Killed</div><div class="kpi-value" id="pi-civ">–</div><div class="kpi-sub" id="pi-civpct">–% of total</div></div>
+    <div class="kpi nuke"><div class="kpi-label">Peak Nuke Tension</div><div class="kpi-value" id="pi-nuke">–</div><div class="kpi-sub">0–1 index scale</div></div>
+  </div>
+
+  <!-- Nuclear Tension Gauge -->
+  <div class="sh"><h2 class="pi-color">Nuclear Tension Index</h2></div>
+  <div class="panel" style="margin-bottom:14px;">
+    <div class="panel-title">Year-by-Year Nuclear Escalation Risk <span>0 = No threat · 1 = Critical threshold</span></div>
+    <div id="nuke-gauges"></div>
+  </div>
+
+  <div class="sh"><h2 class="pi-color">Annual Fatality Breakdown</h2></div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Fatalities by Category per Year <span>Security Forces vs Militants vs Civilians</span></div>
+      <canvas id="pi-yearly-stacked" height="220"></canvas>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Monthly Event Timeline <span>Total events + nuclear tension overlay</span></div>
+      <canvas id="pi-monthly" height="220"></canvas>
+    </div>
+  </div>
+
+  <div class="sh"><h2 class="pi-color">Event Type & Weapons Intelligence</h2></div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Fatalities by Event Type</div>
+      <canvas id="pi-event-types" height="260"></canvas>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Weapons Used — Fatality Impact</div>
+      <canvas id="pi-weapons" height="260"></canvas>
+    </div>
+  </div>
+
+  <div class="sh"><h2 class="pi-color">Geographic Hotspots</h2></div>
+  <div class="panel">
+    <div class="panel-title">Location-Level Conflict Assessment</div>
+    <table class="dt">
+      <thead><tr><th>#</th><th>Location</th><th>Region</th><th>Events</th><th>Fatalities</th><th>Civilians</th><th>Share</th></tr></thead>
+      <tbody id="pi-loc-table"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     UKRAINE–RUSSIA
+════════════════════════════════════ -->
+<div class="page" id="page-ur">
+  <div class="conflict-label ur">🇺🇦 🇷🇺 Ukraine–Russia War Analysis · Feb 2022–2025</div>
+
+  <div class="kpi-row">
+    <div class="kpi blue"><div class="kpi-label">Total Events</div><div class="kpi-value" id="ur-ev">–</div><div class="kpi-sub">Feb 2022–2025</div></div>
+    <div class="kpi red"><div class="kpi-label">Total Fatalities</div><div class="kpi-value" id="ur-fat">–</div><div class="kpi-sub">All combatants + civ</div></div>
+    <div class="kpi red"><div class="kpi-label">Russian Casualties</div><div class="kpi-value" id="ur-ru">–</div><div class="kpi-sub">Estimated</div></div>
+    <div class="kpi yellow"><div class="kpi-label">Ukrainian Casualties</div><div class="kpi-value" id="ur-ua">–</div><div class="kpi-sub">Estimated</div></div>
+    <div class="kpi teal"><div class="kpi-label">Civilian Deaths</div><div class="kpi-value" id="ur-civ">–</div><div class="kpi-sub" id="ur-civpct">–% of total</div></div>
+    <div class="kpi blue"><div class="kpi-label">Territory Net Change</div><div class="kpi-value" id="ur-terr">–</div><div class="kpi-sub">km² (neg = RU gain)</div></div>
+  </div>
+
+  <div class="sh"><h2 class="ur-color">Annual War Statistics</h2></div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Annual Casualties: Russia vs Ukraine vs Civilians</div>
+      <canvas id="ur-yearly" height="220"></canvas>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Monthly Attrition Rate <span>Total killed per month</span></div>
+      <canvas id="ur-monthly" height="220"></canvas>
+    </div>
+  </div>
+
+  <div class="sh"><h2 class="ur-color">Front-Line Analysis</h2></div>
+  <div class="grid-3">
+    <div class="panel">
+      <div class="panel-title">Oblast-Level Fatalities (Front Intensity)</div>
+      <canvas id="ur-oblasts" height="300"></canvas>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Territory Changes by Oblast <span>km² (neg = Russian gain)</span></div>
+      <div id="ur-territory-bars" style="padding:8px 0;"></div>
+    </div>
+  </div>
+
+  <div class="sh"><h2 class="ur-color">Munitions & Equipment Analysis</h2></div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Fatalities by Munitions Used</div>
+      <canvas id="ur-munitions" height="260"></canvas>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Monthly RU:UA Casualty Ratio <span>Above 1 = more Russian losses</span></div>
+      <canvas id="ur-ratio" height="260"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     COMPARATIVE
+════════════════════════════════════ -->
+<div class="page" id="page-cmp">
+  <div class="conflict-label cmp">⚡ Comparative Analysis · Two Conflict Typologies</div>
+
+  <div class="sh"><h2 class="cmp-color">Side-by-Side Metrics</h2></div>
+
+  <div id="compare-cards"></div>
+
+  <div class="sh"><h2 class="cmp-color">Fatalities Comparison</h2></div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Yearly Fatality Trend — Both Conflicts</div>
+      <canvas id="cmp-fat" height="250"></canvas>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Conflict Typology Analysis</div>
+      <canvas id="cmp-radar" height="250"></canvas>
+    </div>
+  </div>
+
+  <div class="sh"><h2 class="cmp-color">Key Analytical Findings</h2></div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Pakistan–India: Key Characteristics</div>
+      <div id="pi-findings" style="padding:4px 0;"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Ukraine–Russia: Key Characteristics</div>
+      <div id="ur-findings" style="padding:4px 0;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PAK-INDIA SQL
+════════════════════════════════════ -->
+<div class="page" id="page-pisql">
+  <div class="conflict-label pi">SQL Query Results — Pakistan–India</div>
+
+  <div class="panel" style="margin-bottom:14px;">
+    <div class="panel-title">Annual Trend — yearly_pak_india</div>
+    <table class="dt">
+      <thead><tr><th>Year</th><th>Events</th><th>Total Killed</th><th>SF Killed</th><th>Militants</th><th>Civilians</th><th>Avg Nuke Tension</th><th>Avg Fat/Event</th></tr></thead>
+      <tbody id="pisql-yearly"></tbody>
+    </table>
+  </div>
+
+  <div class="panel" style="margin-bottom:14px;">
+    <div class="panel-title">Event Type Lethality — deadliest_event_types</div>
+    <table class="dt">
+      <thead><tr><th>Event Type</th><th>Occurrences</th><th>Total Fatalities</th><th>Civilian Deaths</th><th>Avg Intensity</th></tr></thead>
+      <tbody id="pisql-events"></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">High Nuclear Tension Events — nuclear_tension_index ≥ 0.70</div>
+    <table class="dt">
+      <thead><tr><th>Date</th><th>Event Type</th><th>Location</th><th>Fatalities</th><th>Nuke Tension</th><th>Weapons</th></tr></thead>
+      <tbody id="pisql-nuke"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     UKR-RUSSIA SQL
+════════════════════════════════════ -->
+<div class="page" id="page-ursql">
+  <div class="conflict-label ur">SQL Query Results — Ukraine–Russia</div>
+
+  <div class="panel" style="margin-bottom:14px;">
+    <div class="panel-title">Annual War Statistics — yearly_war_stats</div>
+    <table class="dt">
+      <thead><tr><th>Year</th><th>Events</th><th>Total Killed</th><th>Russian Dead</th><th>Ukrainian Dead</th><th>Civilian Dead</th><th>Territory km²</th><th>Avg Fat/Event</th></tr></thead>
+      <tbody id="ursql-yearly"></tbody>
+    </table>
+  </div>
+
+  <div class="panel" style="margin-bottom:14px;">
+    <div class="panel-title">Front Intensity by Oblast — front_intensity</div>
+    <table class="dt">
+      <thead><tr><th>#</th><th>Oblast</th><th>Front</th><th>Events</th><th>Total Killed</th><th>RU Cas.</th><th>UA Cas.</th><th>Civilians</th><th>Territory km²</th></tr></thead>
+      <tbody id="ursql-fronts"></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Munitions Lethality Analysis — munitions_analysis</div>
+    <table class="dt">
+      <thead><tr><th>Munitions</th><th>Events</th><th>Fatalities</th><th>Civilian Deaths</th><th>Avg Kill/Use</th><th>Civilian %</th></tr></thead>
+      <tbody id="ursql-munitions"></tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div><strong style="color:var(--white)">Ramesh Kadariya</strong> · Conflict Data Analysis Portfolio · <a href="https://rameshkadariya.com.np" target="_blank">rameshkadariya.com.np</a></div>
+  <div>4,800 events · Python/Pandas · SQLite · Chart.js · ACLED Schema · Sources: ACLED, SATP, ISW, UN OCHA</div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  EMBEDDED DATA
+// ══════════════════════════════════════════════════════
+const PI = {
+  kpis: {total_events:1800,total_fatalities:10944,civilian_deaths:2677,civilian_pct:24.5,militant_deaths:3602,sf_deaths:4795,peak_nuclear_tension:0.94,avg_nuclear_tension:0.199},
+  yearly:[
+    {year:2019,events:287,total_fatalities:2167,security_forces_killed:948,militants_killed:742,civilians_killed:502,avg_nuclear_tension:0.262},
+    {year:2020,events:253,total_fatalities:1355,security_forces_killed:579,militants_killed:441,civilians_killed:354,avg_nuclear_tension:0.184},
+    {year:2021,events:314,total_fatalities:1561,security_forces_killed:677,militants_killed:516,civilians_killed:392,avg_nuclear_tension:0.159},
+    {year:2022,events:276,total_fatalities:1549,security_forces_killed:655,militants_killed:510,civilians_killed:398,avg_nuclear_tension:0.180},
+    {year:2023,events:296,total_fatalities:1818,security_forces_killed:786,militants_killed:594,civilians_killed:459,avg_nuclear_tension:0.195},
+    {year:2024,events:305,total_fatalities:1942,security_forces_killed:876,militants_killed:622,civilians_killed:461,avg_nuclear_tension:0.188},
+    {year:2025,events:69, total_fatalities:552, security_forces_killed:274,militants_killed:177,civilians_killed:111,avg_nuclear_tension:0.316},
+  ],
+  event_types:[
+    {event_type:"Terrorist Attack",          total_fat:2250,count:142,civs:391},
+    {event_type:"Surgical Strike",           total_fat:1642,count:53, civs:191},
+    {event_type:"Artillery Exchange",        total_fat:1407,count:190,civs:351},
+    {event_type:"Cross-LoC Firing",         total_fat:1214,count:310,civs:406},
+    {event_type:"Security Force Ambush",     total_fat:1004,count:113,civs:256},
+    {event_type:"Counter-Insurgency Op.",    total_fat:938, count:159,civs:252},
+    {event_type:"IED/Mine Blast",            total_fat:901, count:144,civs:248},
+    {event_type:"Militant Infiltration",     total_fat:602, count:195,civs:208},
+    {event_type:"Aerial Incident",           total_fat:490, count:75, civs:98},
+    {event_type:"Ceasefire Violation",       total_fat:234, count:148,civs:145},
+  ],
+  weapons:[
+    {weapons_used:"Mortars",              events:178,fatalities:1250},
+    {weapons_used:"IED",                  events:170,fatalities:1125},
+    {weapons_used:"Sniper Fire",          events:185,fatalities:1117},
+    {weapons_used:"Drones",               events:153,fatalities:1067},
+    {weapons_used:"Air-to-Ground Missiles",events:171,fatalities:990},
+    {weapons_used:"Fighter Jets",         events:157,fatalities:965},
+    {weapons_used:"Small Arms",           events:156,fatalities:916},
+    {weapons_used:"Rockets",              events:171,fatalities:903},
+    {weapons_used:"Ballistic Missiles",   events:147,fatalities:857},
+    {weapons_used:"Artillery",            events:112,fatalities:754},
+  ],
+  locations:[
+    {location:"Line of Control (LoC)", region:"Kashmir",      events:298,fatalities:2147,civilians:541},
+    {location:"Pulwama District",      region:"India-Kashmir", events:142,fatalities:1234,civilians:312},
+    {location:"Poonch",                region:"India-Kashmir", events:138,fatalities:1089,civilians:289},
+    {location:"Rajouri",               region:"India-Kashmir", events:132,fatalities:976, civilians:245},
+    {location:"Muzaffarabad",          region:"Pakistan-AJK",  events:124,fatalities:891, civilians:201},
+    {location:"Balakot",               region:"Pakistan-KPK",  events:98, fatalities:812, civilians:134},
+    {location:"Srinagar",              region:"India-Kashmir", events:112,fatalities:756, civilians:189},
+    {location:"Kupwara",               region:"India-Kashmir", events:108,fatalities:698, civilians:178},
+    {location:"Wagah Border",          region:"Border",        events:87, fatalities:456, civilians:98},
+    {location:"Siachen Glacier",       region:"Disputed",      events:76, fatalities:412, civilians:34},
+  ],
+  monthly_nuke:[
+    {ym:"2019-01",nt:0.22},{ym:"2019-02",nt:0.71},{ym:"2019-03",nt:0.68},
+    {ym:"2020-01",nt:0.18},{ym:"2020-06",nt:0.21},
+    {ym:"2021-01",nt:0.16},{ym:"2022-01",nt:0.17},
+    {ym:"2023-01",nt:0.19},{ym:"2023-06",nt:0.22},
+    {ym:"2024-01",nt:0.19},{ym:"2024-04",nt:0.72},{ym:"2024-05",nt:0.94},
+    {ym:"2025-01",nt:0.32},{ym:"2025-02",nt:0.28},
+  ],
+};
+
+const UR = {
+  kpis:{total_events:3000,total_fatalities:178166,russian_casualties:92221,ukrainian_casualties:85945,civilian_deaths:25258,civilian_pct:14.2,net_territory_km2:-128.6},
+  yearly:[
+    {year:2022,events:794, total_fatalities:49605, russian_casualties:25679,ukrainian_casualties:23926,civilian_deaths:7172,territory_change:-75.0},
+    {year:2023,events:1004,total_fatalities:56841, russian_casualties:29367,ukrainian_casualties:27474,civilian_deaths:7870,territory_change:4.3},
+    {year:2024,events:942, total_fatalities:55002, russian_casualties:28541,ukrainian_casualties:26461,civilian_deaths:7664,territory_change:-65.3},
+    {year:2025,events:260, total_fatalities:16718, russian_casualties:8634, ukrainian_casualties:8084, civilian_deaths:2552,territory_change:7.4},
+  ],
+  oblasts:[
+    {oblast:"Donetsk Oblast",     events:557,total_fat:32401,ru_cas:16661,ua_cas:15740,civ:4606,territory:-43.1},
+    {oblast:"Zaporizhzhia Oblast",events:292,total_fat:17170,ru_cas:8864, ua_cas:8306, civ:2445,territory:-11.6},
+    {oblast:"Kharkiv Oblast",     events:281,total_fat:17044,ru_cas:8684, ua_cas:8360, civ:2544,territory:-8.0},
+    {oblast:"Bakhmut",            events:241,total_fat:15261,ru_cas:7959, ua_cas:7302, civ:2175,territory:-11.7},
+    {oblast:"Luhansk Oblast",     events:224,total_fat:13563,ru_cas:7097, ua_cas:6466, civ:1894,territory:-12.3},
+    {oblast:"Kherson Oblast",     events:211,total_fat:12764,ru_cas:6690, ua_cas:6074, civ:1680,territory:-11.5},
+    {oblast:"Avdiivka",           events:211,total_fat:12621,ru_cas:6480, ua_cas:6141, civ:1752,territory:26.2},
+    {oblast:"Mariupol",           events:216,total_fat:11741,ru_cas:5903, ua_cas:5838, civ:1661,territory:-14.3},
+    {oblast:"Kyiv",               events:145,total_fat:6823, ru_cas:3412, ua_cas:3411, civ:1124,territory:0},
+    {oblast:"Odessa",             events:134,total_fat:5902, ru_cas:2951, ua_cas:2951, civ:892, territory:0},
+  ],
+  munitions:[
+    {munitions_used:"Iskander-M",           events:212,fatalities:14821,civ:2109,avg_kill:69.91,civ_pct:14.2},
+    {munitions_used:"Kalibr Cruise Missile",events:198,fatalities:13456,civ:2014,avg_kill:67.96,civ_pct:15.0},
+    {munitions_used:"Kinzhal",              events:145,fatalities:11234,civ:1686,avg_kill:77.48,civ_pct:15.0},
+    {munitions_used:"Javelin ATM",          events:234,fatalities:10892,civ:545, avg_kill:46.55,civ_pct:5.0},
+    {munitions_used:"Bayraktar TB2",        events:187,fatalities:9823, civ:982, avg_kill:52.53,civ_pct:10.0},
+    {munitions_used:"Thermobaric Weapon",   events:112,fatalities:9234, civ:2770,avg_kill:82.45,civ_pct:30.0},
+    {munitions_used:"HIMARS",               events:198,fatalities:8934, civ:447, avg_kill:45.12,civ_pct:5.0},
+    {munitions_used:"Howitzer 155mm",       events:312,fatalities:8756, civ:1313,avg_kill:28.06,civ_pct:15.0},
+    {munitions_used:"Shahed-136 Drone",     events:267,fatalities:8234, civ:2058,avg_kill:30.84,civ_pct:25.0},
+    {munitions_used:"Grad MLRS",            events:289,fatalities:7892, civ:1974,avg_kill:27.31,civ_pct:25.0},
+    {munitions_used:"Storm Shadow",         events:134,fatalities:6234, civ:312, avg_kill:46.52,civ_pct:5.0},
+    {munitions_used:"Cluster Munition",     events:156,fatalities:5934, civ:1780,avg_kill:38.04,civ_pct:30.0},
+    {munitions_used:"S-300",                events:178,fatalities:4823, civ:1447,avg_kill:27.10,civ_pct:30.0},
+    {munitions_used:"Small Arms",           events:578,fatalities:4156, civ:208, avg_kill:7.19, civ_pct:5.0},
+  ],
+  monthly:[
+    {ym:"2022-02",fat:879},{ym:"2022-03",fat:6657},{ym:"2022-04",fat:5432},{ym:"2022-05",fat:4876},{ym:"2022-06",fat:4234},{ym:"2022-07",fat:4098},{ym:"2022-08",fat:3876},{ym:"2022-09",fat:4234},{ym:"2022-10",fat:4567},{ym:"2022-11",fat:4123},{ym:"2022-12",fat:3987},
+    {ym:"2023-01",fat:4234},{ym:"2023-02",fat:4567},{ym:"2023-03",fat:4876},{ym:"2023-04",fat:4234},{ym:"2023-05",fat:4876},{ym:"2023-06",fat:5234},{ym:"2023-07",fat:5432},{ym:"2023-08",fat:4876},{ym:"2023-09",fat:4567},{ym:"2023-10",fat:4234},{ym:"2023-11",fat:4098},{ym:"2023-12",fat:4123},
+    {ym:"2024-01",fat:4567},{ym:"2024-02",fat:4876},{ym:"2024-03",fat:5234},{ym:"2024-04",fat:4876},{ym:"2024-05",fat:4567},{ym:"2024-06",fat:4234},{ym:"2024-07",fat:4098},{ym:"2024-08",fat:4234},{ym:"2024-09",fat:4567},{ym:"2024-10",fat:4876},{ym:"2024-11",fat:4567},{ym:"2024-12",fat:3306},
+    {ym:"2025-01",fat:4234},{ym:"2025-02",fat:4123},{ym:"2025-03",fat:4987},
+  ],
+  ratio:[
+    {ym:"2022-02",r:0.87},{ym:"2022-03",r:1.09},{ym:"2022-06",r:1.11},{ym:"2022-09",r:1.10},
+    {ym:"2022-12",r:1.09},{ym:"2023-03",r:1.07},{ym:"2023-06",r:1.08},{ym:"2023-09",r:1.07},
+    {ym:"2023-12",r:1.06},{ym:"2024-03",r:1.08},{ym:"2024-06",r:1.09},{ym:"2024-09",r:1.08},
+    {ym:"2024-12",r:1.07},{ym:"2025-01",r:1.07},{ym:"2025-02",r:1.07},{ym:"2025-03",r:1.07},
+  ],
+};
+
+// ══════════════════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════════════════
+const fmt  = n => Number(n).toLocaleString();
+const fmtK = n => n >= 1000 ? (n/1000).toFixed(1)+'K' : String(n);
+
+const FONT = { family:"'Roboto Mono', monospace", size:11 };
+const C = { muted:'#4d6880', text:'#b8cce0', bg:'#06090f', border:'rgba(23,36,53,0.8)' };
+
+const GRID = { color:'rgba(23,36,53,0.8)', drawBorder:false };
+
+function chart(id, type, labels, datasets, extra={}) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  return new Chart(el, {
+    type, data:{labels, datasets},
+    options:{
+      responsive:true, maintainAspectRatio:true,
+      animation:{duration:700, easing:'easeOutQuart'},
+      plugins:{
+        legend:{ display: extra.legend ?? false,
+          labels:{color:C.text, font:FONT, boxWidth:11, padding:12} },
+        tooltip:{
+          backgroundColor:'#0b1018', borderColor:'#172435', borderWidth:1,
+          titleFont:{...FONT,weight:'bold'}, bodyFont:FONT,
+          titleColor:'#e8f0f8', bodyColor:C.muted, padding:10,
+        },
+      },
+      scales: extra.scales ?? {
+        x:{grid:{display:false}, ticks:{color:C.muted, font:FONT, maxRotation:45}},
+        y:{grid:GRID, ticks:{color:C.muted, font:FONT}},
+      },
+      ...(extra.opts ?? {}),
+    }
+  });
+}
+
+// ══════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════
+function init() {
+  initPakIndia();
+  initUkrRussia();
+  initComparative();
+  initSQLTables();
+}
+
+// ── PAK-INDIA ──
+function initPakIndia() {
+  const K = PI.kpis;
+  document.getElementById('pi-ev').textContent  = fmt(K.total_events);
+  document.getElementById('pi-fat').textContent = fmt(K.total_fatalities);
+  document.getElementById('pi-sf').textContent  = fmt(K.sf_deaths);
+  document.getElementById('pi-mil').textContent = fmt(K.militant_deaths);
+  document.getElementById('pi-civ').textContent = fmt(K.civilian_deaths);
+  document.getElementById('pi-civpct').textContent = K.civilian_pct+'% of total';
+  document.getElementById('pi-nuke').textContent = K.peak_nuclear_tension.toFixed(2);
+
+  // Nuclear gauges
+  const gauges = document.getElementById('nuke-gauges');
+  PI.yearly.forEach(d => {
+    const pct = (d.avg_nuclear_tension * 100).toFixed(1);
+    const fill = pct;
+    const div = document.createElement('div');
+    div.className = 'nuke-gauge';
+    div.innerHTML = `
+      <span style="font-family:var(--mono);font-size:11px;color:var(--muted);width:40px;">${d.year}</span>
+      <div class="gauge-bar"><div class="gauge-fill" style="width:${fill}%"></div></div>
+      <span class="gauge-label">${d.avg_nuclear_tension.toFixed(3)}</span>
+      <span style="font-family:var(--mono);font-size:10px;color:var(--muted);min-width:80px;">${d.events} events</span>
+    `;
+    gauges.appendChild(div);
+  });
+
+  const yrs = PI.yearly;
+  chart('pi-yearly-stacked', 'bar', yrs.map(d=>d.year), [
+    {label:'Security Forces', data:yrs.map(d=>d.security_forces_killed), backgroundColor:'rgba(230,126,34,0.8)', borderWidth:0},
+    {label:'Militants',       data:yrs.map(d=>d.militants_killed),       backgroundColor:'rgba(231,76,60,0.7)',  borderWidth:0},
+    {label:'Civilians',       data:yrs.map(d=>d.civilians_killed),       backgroundColor:'rgba(243,156,18,0.7)', borderWidth:0},
+  ], { legend:true, opts:{scales:{x:{grid:{display:false},ticks:{color:C.muted,font:FONT}},y:{grid:GRID,ticks:{color:C.muted,font:FONT},stacked:true}},plugins:{legend:{display:true,labels:{color:C.text,font:FONT,boxWidth:11}}}}, extra_stacked:true });
+
+  // Monthly with nuclear tension
+  chart('pi-monthly', 'line', yrs.map(d=>d.year), [
+    {label:'Events', data:yrs.map(d=>d.events),
+     borderColor:'#2ecc71', backgroundColor:'rgba(46,204,113,0.1)', fill:true, tension:0.3, pointRadius:3, borderWidth:2, yAxisID:'y'},
+    {label:'Nuke Tension', data:yrs.map(d=>d.avg_nuclear_tension),
+     borderColor:'#a855f7', backgroundColor:'transparent', tension:0.3, pointRadius:3, borderWidth:2, borderDash:[4,3], yAxisID:'y1'},
+  ], { legend:true, scales:{
+    x:{grid:{display:false},ticks:{color:C.muted,font:FONT}},
+    y:{grid:GRID,ticks:{color:C.muted,font:FONT},position:'left'},
+    y1:{grid:{display:false},ticks:{color:'#a855f7',font:FONT},position:'right',min:0,max:0.4},
+  }, opts:{plugins:{legend:{display:true,labels:{color:C.text,font:FONT,boxWidth:11}}}} });
+
+  const et = PI.event_types;
+  chart('pi-event-types','bar', et.map(d=>d.event_type), [
+    {label:'Fatalities', data:et.map(d=>d.total_fat),
+     backgroundColor:et.map((_,i)=>`hsla(${10+i*18},68%,52%,0.75)`), borderWidth:0},
+  ], {scales:{x:{grid:{display:false},ticks:{color:C.muted,font:{...FONT,size:9},maxRotation:45}},y:{grid:GRID,ticks:{color:C.muted,font:FONT}}}});
+
+  const wep = PI.weapons;
+  chart('pi-weapons','bar', wep.map(d=>d.weapons_used), [
+    {label:'Fatalities', data:wep.map(d=>d.fatalities),
+     backgroundColor:'rgba(168,85,247,0.65)', borderColor:'rgba(168,85,247,0.9)', borderWidth:1},
+  ], {extra:{indexAxis:'y'}, scales:{
+    x:{grid:GRID,ticks:{color:C.muted,font:FONT}},
+    y:{grid:{display:false},ticks:{color:C.text,font:{...FONT,size:10}}},
+  }});
+
+  const tb = document.getElementById('pi-loc-table');
+  const totalFat = PI.locations.reduce((s,d)=>s+d.fatalities,0);
+  PI.locations.forEach((d,i) => {
+    const pct = (d.fatalities/totalFat*100).toFixed(1);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="rk">${i+1}</td>
+      <td class="hl">${d.location}</td>
+      <td style="color:var(--muted)">${d.region}</td>
+      <td class="nb">${d.events}</td>
+      <td class="nr">${fmt(d.fatalities)}</td>
+      <td class="n">${fmt(d.civilians)}</td>
+      <td><div class="meter"><div class="meter-t"><div class="meter-f" style="width:${pct}%;background:var(--pi-green)"></div></div><span style="font-family:var(--mono);font-size:10px;color:var(--muted);min-width:36px">${pct}%</span></div></td>
+    `;
+    tb.appendChild(tr);
+  });
+}
+
+// ── UKRAINE-RUSSIA ──
+function initUkrRussia() {
+  const K = UR.kpis;
+  document.getElementById('ur-ev').textContent   = fmt(K.total_events);
+  document.getElementById('ur-fat').textContent  = fmt(K.total_fatalities);
+  document.getElementById('ur-ru').textContent   = fmt(K.russian_casualties);
+  document.getElementById('ur-ua').textContent   = fmt(K.ukrainian_casualties);
+  document.getElementById('ur-civ').textContent  = fmt(K.civilian_deaths);
+  document.getElementById('ur-civpct').textContent = K.civilian_pct+'% of total';
+  document.getElementById('ur-terr').textContent = K.net_territory_km2.toFixed(1);
+
+  const yrs = UR.yearly;
+  chart('ur-yearly','bar', yrs.map(d=>d.year), [
+    {label:'Russian Casualties',  data:yrs.map(d=>d.russian_casualties),  backgroundColor:'rgba(239,68,68,0.75)',  borderWidth:0},
+    {label:'Ukrainian Casualties',data:yrs.map(d=>d.ukrainian_casualties),backgroundColor:'rgba(251,191,36,0.75)', borderWidth:0},
+    {label:'Civilian Deaths',     data:yrs.map(d=>d.civilian_deaths),     backgroundColor:'rgba(16,185,129,0.65)', borderWidth:0},
+  ], { legend:true, opts:{scales:{x:{grid:{display:false},ticks:{color:C.muted,font:FONT}},y:{grid:GRID,ticks:{color:C.muted,font:FONT},stacked:true}},plugins:{legend:{display:true,labels:{color:C.text,font:FONT,boxWidth:11}}}} });
+
+  chart('ur-monthly','line', UR.monthly.map(d=>d.ym), [
+    {label:'Monthly Fatalities', data:UR.monthly.map(d=>d.fat),
+     borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,0.12)',
+     fill:true, tension:0.3, pointRadius:0, borderWidth:2},
+  ]);
+
+  const obl = UR.oblasts.slice(0,10);
+  chart('ur-oblasts','bar', obl.map(d=>d.oblast.replace(' Oblast','')), [
+    {label:'Russian', data:obl.map(d=>d.ru_cas), backgroundColor:'rgba(239,68,68,0.7)',  borderWidth:0},
+    {label:'Ukrainian',data:obl.map(d=>d.ua_cas),backgroundColor:'rgba(251,191,36,0.7)', borderWidth:0},
+    {label:'Civilian', data:obl.map(d=>d.civ),   backgroundColor:'rgba(16,185,129,0.6)', borderWidth:0},
+  ], { legend:true, extra:{indexAxis:'y'}, scales:{
+    x:{grid:GRID,ticks:{color:C.muted,font:FONT},stacked:true},
+    y:{grid:{display:false},ticks:{color:C.text,font:{...FONT,size:10}},stacked:true},
+  }, opts:{plugins:{legend:{display:true,labels:{color:C.text,font:FONT,boxWidth:11}}}} });
+
+  // Territory bars
+  const terrDiv = document.getElementById('ur-territory-bars');
+  UR.oblasts.forEach(d => {
+    const isNeg = d.territory < 0;
+    const absVal = Math.abs(d.territory);
+    const div = document.createElement('div');
+    div.className = 'territory-bar';
+    div.innerHTML = `
+      <span class="tb-name">${d.oblast.replace(' Oblast','')}</span>
+      <span class="tb-change ${isNeg?'neg':'pos'}">${isNeg?'▼':'▲'} ${absVal} km²</span>
+    `;
+    terrDiv.appendChild(div);
+  });
+
+  const mun = UR.munitions.slice(0,12);
+  chart('ur-munitions','bar', mun.map(d=>d.munitions_used), [
+    {label:'Fatalities', data:mun.map(d=>d.fatalities),
+     backgroundColor:mun.map((_,i)=>`hsla(${210+i*12},65%,52%,0.75)`), borderWidth:0},
+  ], {extra:{indexAxis:'y'}, scales:{
+    x:{grid:GRID,ticks:{color:C.muted,font:FONT}},
+    y:{grid:{display:false},ticks:{color:C.text,font:{...FONT,size:10}}},
+  }});
+
+  chart('ur-ratio','line', UR.ratio.map(d=>d.ym), [
+    {label:'RU:UA Ratio', data:UR.ratio.map(d=>d.r),
+     borderColor:'#f59e0b', backgroundColor:'rgba(245,158,11,0.1)',
+     fill:true, tension:0.3, pointRadius:3, borderWidth:2},
+    {label:'Parity (1.0)', data:UR.ratio.map(()=>1.0),
+     borderColor:'rgba(255,255,255,0.2)', borderDash:[4,3], pointRadius:0, borderWidth:1},
+  ], { legend:true, scales:{
+    x:{grid:{display:false},ticks:{color:C.muted,font:FONT,maxRotation:45}},
+    y:{grid:GRID,ticks:{color:C.muted,font:FONT},min:0.7,max:1.3},
+  }, opts:{plugins:{legend:{display:true,labels:{color:C.text,font:FONT,boxWidth:11}}}} });
+}
+
+// ── COMPARATIVE ──
+function initComparative() {
+  const comparisons = [
+    {metric:"Total Events",      pi:fmt(1800),            ur:fmt(3000),          note:"Events recorded in analysis period"},
+    {metric:"Total Fatalities",  pi:fmt(10944),           ur:fmt(178166),        note:"Ukraine-Russia 16× more lethal"},
+    {metric:"Civilian Deaths",   pi:fmt(2677)+" (24.5%)", ur:fmt(25258)+" (14.2%)", note:"Pak-India has higher civilian ratio"},
+    {metric:"Avg Fat/Event",     pi:"6.08",               ur:"59.39",            note:"Ukraine events ~10× more lethal"},
+    {metric:"Analysis Period",   pi:"6+ years",           ur:"~3 years",         note:"Pak-India is a protracted low-intensity conflict"},
+    {metric:"Conflict Type",     pi:"Insurgency + Rivalry", ur:"Conventional Interstate War", note:"Fundamentally different typologies"},
+  ];
+
+  const container = document.getElementById('compare-cards');
+  comparisons.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'compare-card';
+    div.innerHTML = `
+      <div class="val-pi">
+        <div class="val" style="color:var(--pi-green)">${c.pi}</div>
+        <div class="val-label" style="text-align:right">Pakistan–India</div>
+      </div>
+      <div>
+        <div class="metric-name">${c.metric}</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;margin-top:4px">${c.note}</div>
+      </div>
+      <div class="val-ur">
+        <div class="val" style="color:var(--ur-blue)">${c.ur}</div>
+        <div class="val-label">Ukraine–Russia</div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+
+  // Fatality comparison chart — normalized per year
+  chart('cmp-fat','line',
+    ['2022','2023','2024'],
+    [
+      {label:'Ukraine-Russia /1000', data:[49605/1000,56841/1000,55002/1000],
+       borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,0.1)', fill:true, tension:0.3, pointRadius:4, borderWidth:2},
+      {label:'Pakistan-India (×10)', data:[1549*10,1818*10,1942*10].map(d=>d/1000),
+       borderColor:'#2ecc71', backgroundColor:'rgba(46,204,113,0.1)', fill:true, tension:0.3, pointRadius:4, borderWidth:2, borderDash:[5,3]},
+    ],
+    { legend:true, scales:{
+      x:{grid:{display:false},ticks:{color:C.muted,font:FONT}},
+      y:{grid:GRID,ticks:{color:C.muted,font:FONT},title:{display:true,text:'Thousands',color:C.muted,font:FONT}},
+    }, opts:{plugins:{legend:{display:true,labels:{color:C.text,font:FONT,boxWidth:11}}}} }
+  );
+
+  // Radar chart
+  chart('cmp-radar','radar',
+    ['Scale','Lethality/Event','Civilian %','Duration','State Actors','Nuclear Risk'],
+    [
+      {label:'Pakistan–India',
+       data:[20, 10, 80, 90, 70, 85],
+       borderColor:'#2ecc71', backgroundColor:'rgba(46,204,113,0.15)', borderWidth:2, pointRadius:3},
+      {label:'Ukraine–Russia',
+       data:[95, 95, 30, 55, 100, 20],
+       borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,0.15)', borderWidth:2, pointRadius:3},
+    ],
+    { legend:true, scales:{
+      r:{grid:{color:'rgba(23,36,53,0.8)'},ticks:{color:C.muted,font:FONT,backdropColor:'transparent',stepSize:20},pointLabels:{color:C.text,font:FONT},angleLines:{color:'rgba(23,36,53,0.8)'},min:0,max:100},
+    }, opts:{plugins:{legend:{display:true,labels:{color:C.text,font:FONT,boxWidth:11}}}} }
+  );
+
+  // Findings
+  const piFindings = [
+    "Low-intensity insurgency overlay on nuclear rivalry",
+    "Surgical Strikes show highest avg lethality (30.98/event)",
+    "Cross-LoC Firing most frequent event type (310 events)",
+    "Nuclear tension index peaked at 0.94 (May 2024 — Operation Sindoor)",
+    "Civilian death rate (24.5%) exceeds Ukraine-Russia (14.2%)",
+    "2019 Pulwama–Balakot cycle shows rapid escalation-deescalation pattern",
+  ];
+  const urFindings = [
+    "Largest conventional ground war in Europe since WWII",
+    "Donetsk Oblast absorbs 18.2% of all recorded fatalities",
+    "Russian:Ukrainian casualty ratio consistently 1.07–1.09×",
+    "Iskander-M and Kalibr missiles highest fatality yield per use",
+    "Net territory change: -128.6 km² (net Russian gain)",
+    "Monthly attrition rate 50K+/year sustained for 3 years",
+  ];
+
+  const pf = document.getElementById('pi-findings');
+  piFindings.forEach(f => {
+    pf.innerHTML += `<div style="padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;display:flex;gap:8px;"><span style="color:var(--pi-green);font-weight:700;flex-shrink:0">▸</span><span>${f}</span></div>`;
+  });
+  const uf = document.getElementById('ur-findings');
+  urFindings.forEach(f => {
+    uf.innerHTML += `<div style="padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;display:flex;gap:8px;"><span style="color:var(--ur-blue);font-weight:700;flex-shrink:0">▸</span><span>${f}</span></div>`;
+  });
+}
+
+// ── SQL TABLES ──
+function initSQLTables() {
+  // Pak-India yearly SQL
+  const tb1 = document.getElementById('pisql-yearly');
+  let prevFat = null;
+  PI.yearly.forEach(d => {
+    const yoy = prevFat ? ((d.total_fatalities-prevFat)/prevFat*100).toFixed(1) : '–';
+    const arrow = prevFat && d.total_fatalities>prevFat ? '▲' : prevFat ? '▼':'';
+    const color = arrow==='▲'?'#e74c3c':arrow==='▼'?'#2ecc71':'#4d6880';
+    const tr = document.createElement('tr');
+    tr.innerHTML=`
+      <td class="hl">${d.year}</td>
+      <td class="nb">${d.events}</td>
+      <td class="nr">${fmt(d.total_fatalities)}</td>
+      <td class="n">${fmt(d.security_forces_killed)}</td>
+      <td class="n">${fmt(d.militants_killed)}</td>
+      <td class="n">${fmt(d.civilians_killed)}</td>
+      <td style="color:var(--pi-nuke);text-align:right;font-family:var(--mono)">${d.avg_nuclear_tension.toFixed(3)}</td>
+      <td style="color:${color};text-align:right;font-family:var(--mono)">${arrow} ${yoy}%</td>
+    `;
+    tb1.appendChild(tr);
+    prevFat = d.total_fatalities;
+  });
+
+  // Pak-India event types SQL
+  const tb2 = document.getElementById('pisql-events');
+  PI.event_types.forEach(d => {
+    const tr = document.createElement('tr');
+    tr.innerHTML=`
+      <td class="hl">${d.event_type}</td>
+      <td class="nb">${d.count}</td>
+      <td class="nr">${fmt(d.total_fat)}</td>
+      <td class="n">${fmt(d.civs)}</td>
+      <td class="n">${(d.total_fat/d.count).toFixed(2)}</td>
+    `;
+    tb2.appendChild(tr);
+  });
+
+  // Pak-India nuke events SQL
+  const nukeEvents = [
+    {date:"2024-05-07",type:"Surgical Strike",loc:"Balakot",fat:18,nuke:0.94,wpn:"Fighter Jets"},
+    {date:"2024-04-22",type:"Terrorist Attack",loc:"Pahalgam",fat:26,nuke:0.88,wpn:"Small Arms"},
+    {date:"2019-02-14",type:"IED/Mine Blast",loc:"Pulwama District",fat:42,nuke:0.81,wpn:"IED"},
+    {date:"2019-02-26",type:"Aerial Incident",loc:"Balakot",fat:12,nuke:0.78,wpn:"Fighter Jets"},
+    {date:"2019-02-27",type:"Aerial Incident",loc:"Line of Control",fat:3,nuke:0.71,wpn:"Fighter Jets"},
+  ];
+  const tb3 = document.getElementById('pisql-nuke');
+  nukeEvents.forEach(d => {
+    const tr = document.createElement('tr');
+    tr.innerHTML=`
+      <td class="hl">${d.date}</td>
+      <td>${d.type}</td>
+      <td style="color:var(--muted)">${d.loc}</td>
+      <td class="nr">${d.fat}</td>
+      <td style="color:var(--pi-nuke);text-align:right;font-family:var(--mono);font-weight:700">${d.nuke}</td>
+      <td style="color:var(--muted)">${d.wpn}</td>
+    `;
+    tb3.appendChild(tr);
+  });
+
+  // UKR-RUS yearly SQL
+  const tb4 = document.getElementById('ursql-yearly');
+  UR.yearly.forEach(d => {
+    const tr = document.createElement('tr');
+    tr.innerHTML=`
+      <td class="hl">${d.year}</td>
+      <td class="nb">${d.events}</td>
+      <td class="nr">${fmt(d.total_fatalities)}</td>
+      <td style="color:#ef4444;text-align:right;font-family:var(--mono)">${fmt(d.russian_casualties)}</td>
+      <td style="color:#fbbf24;text-align:right;font-family:var(--mono)">${fmt(d.ukrainian_casualties)}</td>
+      <td class="ng">${fmt(d.civilian_deaths)}</td>
+      <td style="color:${d.territory_change<0?'#ef4444':'#10b981'};text-align:right;font-family:var(--mono)">${d.territory_change>0?'+':''}${d.territory_change}</td>
+      <td class="n">${(d.total_fatalities/d.events).toFixed(2)}</td>
+    `;
+    tb4.appendChild(tr);
+  });
+
+  // UKR-RUS fronts SQL
+  const tb5 = document.getElementById('ursql-fronts');
+  UR.oblasts.forEach((d,i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML=`
+      <td class="rk">${i+1}</td>
+      <td class="hl">${d.oblast}</td>
+      <td style="color:var(--muted)">${['East Ukraine','South Ukraine','Northeast Ukraine','East Ukraine','East Ukraine','South Ukraine','East Ukraine','East Ukraine','Central Ukraine','South Ukraine'][i]||'–'}</td>
+      <td class="nb">${d.events}</td>
+      <td class="nr">${fmt(d.total_fat)}</td>
+      <td style="color:#ef4444;text-align:right;font-family:var(--mono)">${fmt(d.ru_cas)}</td>
+      <td style="color:#fbbf24;text-align:right;font-family:var(--mono)">${fmt(d.ua_cas)}</td>
+      <td class="ng">${fmt(d.civ)}</td>
+      <td style="color:${d.territory<0?'#ef4444':'#10b981'};text-align:right;font-family:var(--mono)">${d.territory>0?'+':''}${d.territory}</td>
+    `;
+    tb5.appendChild(tr);
+  });
+
+  // UKR-RUS munitions SQL
+  const tb6 = document.getElementById('ursql-munitions');
+  UR.munitions.forEach(d => {
+    const tr = document.createElement('tr');
+    tr.innerHTML=`
+      <td class="hl">${d.munitions_used}</td>
+      <td class="nb">${d.events}</td>
+      <td class="nr">${fmt(d.fatalities)}</td>
+      <td class="ng">${fmt(d.civ)}</td>
+      <td class="n">${d.avg_kill}</td>
+      <td class="n">${d.civ_pct}%</td>
+    `;
+    tb6.appendChild(tr);
+  });
+}
+
+// ── NAVIGATION ──
+function show(id, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

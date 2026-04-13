@@ -1,0 +1,1821 @@
+{
+  "metadata": {
+    "title": "US-Iran-Israel Conflict Analysis",
+    "subtitle": "2020\u20132025 Event-Level Data",
+    "author": "Ramesh Kadariya",
+    "website": "rameshkadariya.com.np",
+    "generated": "2026-04-12T11:38:37.060182",
+    "total_events": 2500,
+    "total_fatalities": 26838,
+    "civilian_deaths": 12558,
+    "total_displaced": 190281,
+    "date_range": "2020-01-01 to 2025-03-30"
+  },
+  "kpis": {
+    "total_events": 2500,
+    "total_fatalities": 26838,
+    "civilian_deaths": 12558,
+    "total_displaced": 190281,
+    "civilian_pct": 46.8,
+    "deadliest_year": 2024,
+    "peak_monthly_events": 65,
+    "countries_involved": 7,
+    "unique_actors": 38
+  },
+  "monthly_timeline": [
+    {
+      "year_month": "2020-01",
+      "total_events": 33,
+      "total_fatalities": 484,
+      "civilian_deaths": 215,
+      "total_displaced": 4315,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 14.67
+    },
+    {
+      "year_month": "2020-02",
+      "total_events": 36,
+      "total_fatalities": 446,
+      "civilian_deaths": 214,
+      "total_displaced": 3229,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 12.39
+    },
+    {
+      "year_month": "2020-03",
+      "total_events": 38,
+      "total_fatalities": 287,
+      "civilian_deaths": 151,
+      "total_displaced": 684,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 7.55
+    },
+    {
+      "year_month": "2020-04",
+      "total_events": 40,
+      "total_fatalities": 285,
+      "civilian_deaths": 147,
+      "total_displaced": 923,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 7.12
+    },
+    {
+      "year_month": "2020-05",
+      "total_events": 43,
+      "total_fatalities": 220,
+      "civilian_deaths": 108,
+      "total_displaced": 526,
+      "unique_locations": 12,
+      "fatality_rate_per_event": 5.12
+    },
+    {
+      "year_month": "2020-06",
+      "total_events": 36,
+      "total_fatalities": 325,
+      "civilian_deaths": 141,
+      "total_displaced": 891,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 9.03
+    },
+    {
+      "year_month": "2020-07",
+      "total_events": 48,
+      "total_fatalities": 422,
+      "civilian_deaths": 214,
+      "total_displaced": 832,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 8.79
+    },
+    {
+      "year_month": "2020-08",
+      "total_events": 36,
+      "total_fatalities": 219,
+      "civilian_deaths": 115,
+      "total_displaced": 773,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 6.08
+    },
+    {
+      "year_month": "2020-09",
+      "total_events": 49,
+      "total_fatalities": 332,
+      "civilian_deaths": 153,
+      "total_displaced": 1348,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 6.78
+    },
+    {
+      "year_month": "2020-10",
+      "total_events": 45,
+      "total_fatalities": 334,
+      "civilian_deaths": 157,
+      "total_displaced": 729,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 7.42
+    },
+    {
+      "year_month": "2020-11",
+      "total_events": 44,
+      "total_fatalities": 256,
+      "civilian_deaths": 116,
+      "total_displaced": 795,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 5.82
+    },
+    {
+      "year_month": "2020-12",
+      "total_events": 39,
+      "total_fatalities": 241,
+      "civilian_deaths": 108,
+      "total_displaced": 966,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 6.18
+    },
+    {
+      "year_month": "2021-01",
+      "total_events": 35,
+      "total_fatalities": 185,
+      "civilian_deaths": 104,
+      "total_displaced": 496,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 5.29
+    },
+    {
+      "year_month": "2021-02",
+      "total_events": 32,
+      "total_fatalities": 236,
+      "civilian_deaths": 125,
+      "total_displaced": 688,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 7.38
+    },
+    {
+      "year_month": "2021-03",
+      "total_events": 50,
+      "total_fatalities": 289,
+      "civilian_deaths": 152,
+      "total_displaced": 994,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 5.78
+    },
+    {
+      "year_month": "2021-04",
+      "total_events": 40,
+      "total_fatalities": 401,
+      "civilian_deaths": 206,
+      "total_displaced": 1080,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 10.02
+    },
+    {
+      "year_month": "2021-05",
+      "total_events": 46,
+      "total_fatalities": 619,
+      "civilian_deaths": 296,
+      "total_displaced": 7042,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 13.46
+    },
+    {
+      "year_month": "2021-06",
+      "total_events": 37,
+      "total_fatalities": 333,
+      "civilian_deaths": 135,
+      "total_displaced": 840,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 9.0
+    },
+    {
+      "year_month": "2021-07",
+      "total_events": 40,
+      "total_fatalities": 394,
+      "civilian_deaths": 183,
+      "total_displaced": 985,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 9.85
+    },
+    {
+      "year_month": "2021-08",
+      "total_events": 40,
+      "total_fatalities": 349,
+      "civilian_deaths": 170,
+      "total_displaced": 955,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 8.72
+    },
+    {
+      "year_month": "2021-09",
+      "total_events": 31,
+      "total_fatalities": 152,
+      "civilian_deaths": 64,
+      "total_displaced": 553,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 4.9
+    },
+    {
+      "year_month": "2021-10",
+      "total_events": 47,
+      "total_fatalities": 381,
+      "civilian_deaths": 168,
+      "total_displaced": 788,
+      "unique_locations": 12,
+      "fatality_rate_per_event": 8.11
+    },
+    {
+      "year_month": "2021-11",
+      "total_events": 27,
+      "total_fatalities": 146,
+      "civilian_deaths": 73,
+      "total_displaced": 597,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 5.41
+    },
+    {
+      "year_month": "2021-12",
+      "total_events": 40,
+      "total_fatalities": 274,
+      "civilian_deaths": 115,
+      "total_displaced": 744,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 6.85
+    },
+    {
+      "year_month": "2022-01",
+      "total_events": 25,
+      "total_fatalities": 205,
+      "civilian_deaths": 61,
+      "total_displaced": 333,
+      "unique_locations": 12,
+      "fatality_rate_per_event": 8.2
+    },
+    {
+      "year_month": "2022-02",
+      "total_events": 41,
+      "total_fatalities": 321,
+      "civilian_deaths": 158,
+      "total_displaced": 1016,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 7.83
+    },
+    {
+      "year_month": "2022-03",
+      "total_events": 43,
+      "total_fatalities": 371,
+      "civilian_deaths": 151,
+      "total_displaced": 918,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 8.63
+    },
+    {
+      "year_month": "2022-04",
+      "total_events": 30,
+      "total_fatalities": 195,
+      "civilian_deaths": 83,
+      "total_displaced": 522,
+      "unique_locations": 9,
+      "fatality_rate_per_event": 6.5
+    },
+    {
+      "year_month": "2022-05",
+      "total_events": 51,
+      "total_fatalities": 533,
+      "civilian_deaths": 252,
+      "total_displaced": 1784,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 10.45
+    },
+    {
+      "year_month": "2022-06",
+      "total_events": 36,
+      "total_fatalities": 253,
+      "civilian_deaths": 133,
+      "total_displaced": 870,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 7.03
+    },
+    {
+      "year_month": "2022-07",
+      "total_events": 35,
+      "total_fatalities": 177,
+      "civilian_deaths": 82,
+      "total_displaced": 423,
+      "unique_locations": 11,
+      "fatality_rate_per_event": 5.06
+    },
+    {
+      "year_month": "2022-08",
+      "total_events": 32,
+      "total_fatalities": 196,
+      "civilian_deaths": 75,
+      "total_displaced": 1042,
+      "unique_locations": 12,
+      "fatality_rate_per_event": 6.12
+    },
+    {
+      "year_month": "2022-09",
+      "total_events": 51,
+      "total_fatalities": 517,
+      "civilian_deaths": 252,
+      "total_displaced": 1048,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 10.14
+    },
+    {
+      "year_month": "2022-10",
+      "total_events": 38,
+      "total_fatalities": 183,
+      "civilian_deaths": 65,
+      "total_displaced": 553,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 4.82
+    },
+    {
+      "year_month": "2022-11",
+      "total_events": 44,
+      "total_fatalities": 389,
+      "civilian_deaths": 162,
+      "total_displaced": 1047,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 8.84
+    },
+    {
+      "year_month": "2022-12",
+      "total_events": 30,
+      "total_fatalities": 331,
+      "civilian_deaths": 200,
+      "total_displaced": 1044,
+      "unique_locations": 12,
+      "fatality_rate_per_event": 11.03
+    },
+    {
+      "year_month": "2023-01",
+      "total_events": 44,
+      "total_fatalities": 366,
+      "civilian_deaths": 189,
+      "total_displaced": 1032,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 8.32
+    },
+    {
+      "year_month": "2023-02",
+      "total_events": 38,
+      "total_fatalities": 420,
+      "civilian_deaths": 200,
+      "total_displaced": 1269,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 11.05
+    },
+    {
+      "year_month": "2023-03",
+      "total_events": 65,
+      "total_fatalities": 554,
+      "civilian_deaths": 214,
+      "total_displaced": 1655,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 8.52
+    },
+    {
+      "year_month": "2023-04",
+      "total_events": 47,
+      "total_fatalities": 367,
+      "civilian_deaths": 179,
+      "total_displaced": 883,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 7.81
+    },
+    {
+      "year_month": "2023-05",
+      "total_events": 27,
+      "total_fatalities": 156,
+      "civilian_deaths": 69,
+      "total_displaced": 530,
+      "unique_locations": 11,
+      "fatality_rate_per_event": 5.78
+    },
+    {
+      "year_month": "2023-06",
+      "total_events": 50,
+      "total_fatalities": 393,
+      "civilian_deaths": 160,
+      "total_displaced": 923,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 7.86
+    },
+    {
+      "year_month": "2023-07",
+      "total_events": 39,
+      "total_fatalities": 326,
+      "civilian_deaths": 127,
+      "total_displaced": 1102,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 8.36
+    },
+    {
+      "year_month": "2023-08",
+      "total_events": 43,
+      "total_fatalities": 473,
+      "civilian_deaths": 210,
+      "total_displaced": 1094,
+      "unique_locations": 12,
+      "fatality_rate_per_event": 11.0
+    },
+    {
+      "year_month": "2023-09",
+      "total_events": 40,
+      "total_fatalities": 479,
+      "civilian_deaths": 211,
+      "total_displaced": 1134,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 11.98
+    },
+    {
+      "year_month": "2023-10",
+      "total_events": 30,
+      "total_fatalities": 325,
+      "civilian_deaths": 163,
+      "total_displaced": 5333,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 10.83
+    },
+    {
+      "year_month": "2023-11",
+      "total_events": 36,
+      "total_fatalities": 634,
+      "civilian_deaths": 258,
+      "total_displaced": 8601,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 17.61
+    },
+    {
+      "year_month": "2023-12",
+      "total_events": 39,
+      "total_fatalities": 940,
+      "civilian_deaths": 459,
+      "total_displaced": 17740,
+      "unique_locations": 12,
+      "fatality_rate_per_event": 24.1
+    },
+    {
+      "year_month": "2024-01",
+      "total_events": 35,
+      "total_fatalities": 1012,
+      "civilian_deaths": 593,
+      "total_displaced": 11531,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 28.91
+    },
+    {
+      "year_month": "2024-02",
+      "total_events": 47,
+      "total_fatalities": 964,
+      "civilian_deaths": 495,
+      "total_displaced": 15676,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 20.51
+    },
+    {
+      "year_month": "2024-03",
+      "total_events": 44,
+      "total_fatalities": 1005,
+      "civilian_deaths": 440,
+      "total_displaced": 11591,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 22.84
+    },
+    {
+      "year_month": "2024-04",
+      "total_events": 48,
+      "total_fatalities": 781,
+      "civilian_deaths": 422,
+      "total_displaced": 7771,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 16.27
+    },
+    {
+      "year_month": "2024-05",
+      "total_events": 37,
+      "total_fatalities": 1715,
+      "civilian_deaths": 912,
+      "total_displaced": 30347,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 46.35
+    },
+    {
+      "year_month": "2024-06",
+      "total_events": 44,
+      "total_fatalities": 486,
+      "civilian_deaths": 216,
+      "total_displaced": 2203,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 11.05
+    },
+    {
+      "year_month": "2024-07",
+      "total_events": 46,
+      "total_fatalities": 414,
+      "civilian_deaths": 183,
+      "total_displaced": 1479,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 9.0
+    },
+    {
+      "year_month": "2024-08",
+      "total_events": 44,
+      "total_fatalities": 247,
+      "civilian_deaths": 123,
+      "total_displaced": 815,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 5.61
+    },
+    {
+      "year_month": "2024-09",
+      "total_events": 38,
+      "total_fatalities": 477,
+      "civilian_deaths": 192,
+      "total_displaced": 3540,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 12.55
+    },
+    {
+      "year_month": "2024-10",
+      "total_events": 44,
+      "total_fatalities": 1413,
+      "civilian_deaths": 561,
+      "total_displaced": 13098,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 32.11
+    },
+    {
+      "year_month": "2024-11",
+      "total_events": 35,
+      "total_fatalities": 259,
+      "civilian_deaths": 109,
+      "total_displaced": 570,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 7.4
+    },
+    {
+      "year_month": "2024-12",
+      "total_events": 36,
+      "total_fatalities": 302,
+      "civilian_deaths": 84,
+      "total_displaced": 681,
+      "unique_locations": 12,
+      "fatality_rate_per_event": 8.39
+    },
+    {
+      "year_month": "2025-01",
+      "total_events": 38,
+      "total_fatalities": 342,
+      "civilian_deaths": 122,
+      "total_displaced": 1787,
+      "unique_locations": 14,
+      "fatality_rate_per_event": 9.0
+    },
+    {
+      "year_month": "2025-02",
+      "total_events": 23,
+      "total_fatalities": 168,
+      "civilian_deaths": 85,
+      "total_displaced": 1145,
+      "unique_locations": 13,
+      "fatality_rate_per_event": 7.3
+    },
+    {
+      "year_month": "2025-03",
+      "total_events": 35,
+      "total_fatalities": 539,
+      "civilian_deaths": 278,
+      "total_displaced": 4378,
+      "unique_locations": 15,
+      "fatality_rate_per_event": 15.4
+    }
+  ],
+  "yearly_summary": [
+    {
+      "year": 2020,
+      "events": 487,
+      "fatalities": 3851,
+      "civilian_deaths": 1839,
+      "affected_persons": 7209,
+      "displacement": 16011
+    },
+    {
+      "year": 2021,
+      "events": 465,
+      "fatalities": 3759,
+      "civilian_deaths": 1791,
+      "affected_persons": 6931,
+      "displacement": 15762
+    },
+    {
+      "year": 2022,
+      "events": 456,
+      "fatalities": 3671,
+      "civilian_deaths": 1674,
+      "affected_persons": 5076,
+      "displacement": 10600
+    },
+    {
+      "year": 2023,
+      "events": 498,
+      "fatalities": 5433,
+      "civilian_deaths": 2439,
+      "affected_persons": 16766,
+      "displacement": 41296
+    },
+    {
+      "year": 2024,
+      "events": 498,
+      "fatalities": 9075,
+      "civilian_deaths": 4330,
+      "affected_persons": 49606,
+      "displacement": 99302
+    },
+    {
+      "year": 2025,
+      "events": 96,
+      "fatalities": 1049,
+      "civilian_deaths": 485,
+      "affected_persons": 3054,
+      "displacement": 7310
+    }
+  ],
+  "event_types": [
+    {
+      "event_type": "Blockade/Siege",
+      "count": 103,
+      "total_fat": 9019,
+      "avg_fat": 87.56,
+      "max_fat": 327,
+      "civilian_pct": 50.9
+    },
+    {
+      "event_type": "Ground Offensive",
+      "count": 153,
+      "total_fat": 4991,
+      "avg_fat": 32.62,
+      "max_fat": 189,
+      "civilian_pct": 48.6
+    },
+    {
+      "event_type": "Artillery Shelling",
+      "count": 235,
+      "total_fat": 3931,
+      "avg_fat": 16.73,
+      "max_fat": 86,
+      "civilian_pct": 47.6
+    },
+    {
+      "event_type": "Airstrike",
+      "count": 414,
+      "total_fat": 3754,
+      "avg_fat": 9.07,
+      "max_fat": 68,
+      "civilian_pct": 43.5
+    },
+    {
+      "event_type": "Armed Clash",
+      "count": 182,
+      "total_fat": 1659,
+      "avg_fat": 9.12,
+      "max_fat": 69,
+      "civilian_pct": 46.2
+    },
+    {
+      "event_type": "Missile Strike",
+      "count": 297,
+      "total_fat": 1328,
+      "avg_fat": 4.47,
+      "max_fat": 31,
+      "civilian_pct": 41.3
+    },
+    {
+      "event_type": "Drone Attack",
+      "count": 282,
+      "total_fat": 936,
+      "avg_fat": 3.32,
+      "max_fat": 27,
+      "civilian_pct": 34.2
+    },
+    {
+      "event_type": "IED/Explosion",
+      "count": 69,
+      "total_fat": 327,
+      "avg_fat": 4.74,
+      "max_fat": 32,
+      "civilian_pct": 40.7
+    },
+    {
+      "event_type": "Naval Incident",
+      "count": 97,
+      "total_fat": 318,
+      "avg_fat": 3.28,
+      "max_fat": 13,
+      "civilian_pct": 31.1
+    },
+    {
+      "event_type": "Rocket Attack",
+      "count": 196,
+      "total_fat": 294,
+      "avg_fat": 1.5,
+      "max_fat": 24,
+      "civilian_pct": 31.6
+    },
+    {
+      "event_type": "Assassination",
+      "count": 80,
+      "total_fat": 230,
+      "avg_fat": 2.88,
+      "max_fat": 10,
+      "civilian_pct": 30.4
+    },
+    {
+      "event_type": "Hostage/Abduction",
+      "count": 42,
+      "total_fat": 51,
+      "avg_fat": 1.21,
+      "max_fat": 6,
+      "civilian_pct": 15.7
+    },
+    {
+      "event_type": "Cyber Attack",
+      "count": 108,
+      "total_fat": 0,
+      "avg_fat": 0.0,
+      "max_fat": 0,
+      "civilian_pct": 0.0
+    },
+    {
+      "event_type": "Diplomatic Incident",
+      "count": 68,
+      "total_fat": 0,
+      "avg_fat": 0.0,
+      "max_fat": 0,
+      "civilian_pct": 0.0
+    },
+    {
+      "event_type": "Protest/Demonstration",
+      "count": 174,
+      "total_fat": 0,
+      "avg_fat": 0.0,
+      "max_fat": 0,
+      "civilian_pct": 0.0
+    }
+  ],
+  "actor_stats": [
+    {
+      "actor": "Israeli Air Force",
+      "events_initiated": 289.0,
+      "fatalities_caused": 3079.0,
+      "events_as_target": 117.0,
+      "fatalities_suffered": 1322.0,
+      "total_involvement": 406.0
+    },
+    {
+      "actor": "Israel Defense Forces (IDF)",
+      "events_initiated": 291.0,
+      "fatalities_caused": 3904.0,
+      "events_as_target": 113.0,
+      "fatalities_suffered": 953.0,
+      "total_involvement": 404.0
+    },
+    {
+      "actor": "Mossad",
+      "events_initiated": 289.0,
+      "fatalities_caused": 2807.0,
+      "events_as_target": 114.0,
+      "fatalities_suffered": 990.0,
+      "total_involvement": 403.0
+    },
+    {
+      "actor": "Israeli Navy",
+      "events_initiated": 269.0,
+      "fatalities_caused": 2253.0,
+      "events_as_target": 120.0,
+      "fatalities_suffered": 1253.0,
+      "total_involvement": 389.0
+    },
+    {
+      "actor": "Hezbollah",
+      "events_initiated": 80.0,
+      "fatalities_caused": 1217.0,
+      "events_as_target": 193.0,
+      "fatalities_suffered": 1745.0,
+      "total_involvement": 273.0
+    },
+    {
+      "actor": "CIA",
+      "events_initiated": 76.0,
+      "fatalities_caused": 1113.0,
+      "events_as_target": 155.0,
+      "fatalities_suffered": 2240.0,
+      "total_involvement": 231.0
+    },
+    {
+      "actor": "US Air Force",
+      "events_initiated": 73.0,
+      "fatalities_caused": 611.0,
+      "events_as_target": 158.0,
+      "fatalities_suffered": 1592.0,
+      "total_involvement": 231.0
+    },
+    {
+      "actor": "Palestinian Islamic Jihad",
+      "events_initiated": 0.0,
+      "fatalities_caused": 0.0,
+      "events_as_target": 221.0,
+      "fatalities_suffered": 1902.0,
+      "total_involvement": 221.0
+    },
+    {
+      "actor": "US Navy 5th Fleet",
+      "events_initiated": 68.0,
+      "fatalities_caused": 882.0,
+      "events_as_target": 151.0,
+      "fatalities_suffered": 2087.0,
+      "total_involvement": 219.0
+    },
+    {
+      "actor": "US Central Command (CENTCOM)",
+      "events_initiated": 65.0,
+      "fatalities_caused": 380.0,
+      "events_as_target": 152.0,
+      "fatalities_suffered": 1372.0,
+      "total_involvement": 217.0
+    },
+    {
+      "actor": "Civilian Population",
+      "events_initiated": 0.0,
+      "fatalities_caused": 0.0,
+      "events_as_target": 216.0,
+      "fatalities_suffered": 2223.0,
+      "total_involvement": 216.0
+    },
+    {
+      "actor": "Hamas Military Wing",
+      "events_initiated": 0.0,
+      "fatalities_caused": 0.0,
+      "events_as_target": 211.0,
+      "fatalities_suffered": 2336.0,
+      "total_involvement": 211.0
+    },
+    {
+      "actor": "PFLP",
+      "events_initiated": 0.0,
+      "fatalities_caused": 0.0,
+      "events_as_target": 205.0,
+      "fatalities_suffered": 2527.0,
+      "total_involvement": 205.0
+    },
+    {
+      "actor": "UNIFIL",
+      "events_initiated": 0.0,
+      "fatalities_caused": 0.0,
+      "events_as_target": 197.0,
+      "fatalities_suffered": 2646.0,
+      "total_involvement": 197.0
+    },
+    {
+      "actor": "Lebanese Armed Forces",
+      "events_initiated": 0.0,
+      "fatalities_caused": 0.0,
+      "events_as_target": 177.0,
+      "fatalities_suffered": 1650.0,
+      "total_involvement": 177.0
+    },
+    {
+      "actor": "Syrian Arab Army",
+      "events_initiated": 107.0,
+      "fatalities_caused": 981.0,
+      "events_as_target": 0.0,
+      "fatalities_suffered": 0.0,
+      "total_involvement": 107.0
+    },
+    {
+      "actor": "Hamas",
+      "events_initiated": 102.0,
+      "fatalities_caused": 734.0,
+      "events_as_target": 0.0,
+      "fatalities_suffered": 0.0,
+      "total_involvement": 102.0
+    },
+    {
+      "actor": "Iran-backed militias",
+      "events_initiated": 101.0,
+      "fatalities_caused": 1878.0,
+      "events_as_target": 0.0,
+      "fatalities_suffered": 0.0,
+      "total_involvement": 101.0
+    },
+    {
+      "actor": "ISIS remnants",
+      "events_initiated": 101.0,
+      "fatalities_caused": 886.0,
+      "events_as_target": 0.0,
+      "fatalities_suffered": 0.0,
+      "total_involvement": 101.0
+    },
+    {
+      "actor": "Kurdish SDF",
+      "events_initiated": 91.0,
+      "fatalities_caused": 958.0,
+      "events_as_target": 0.0,
+      "fatalities_suffered": 0.0,
+      "total_involvement": 91.0
+    }
+  ],
+  "actor_pairs": [
+    {
+      "actor1": "Israeli Air Force",
+      "actor2": "Civilian Population",
+      "incidents": 60,
+      "fatalities": 589
+    },
+    {
+      "actor1": "Israel Defense Forces (IDF)",
+      "actor2": "Palestinian Islamic Jihad",
+      "incidents": 59,
+      "fatalities": 670
+    },
+    {
+      "actor1": "Israeli Air Force",
+      "actor2": "Hamas Military Wing",
+      "incidents": 59,
+      "fatalities": 746
+    },
+    {
+      "actor1": "Israel Defense Forces (IDF)",
+      "actor2": "PFLP",
+      "incidents": 58,
+      "fatalities": 915
+    },
+    {
+      "actor1": "Mossad",
+      "actor2": "Civilian Population",
+      "incidents": 58,
+      "fatalities": 529
+    },
+    {
+      "actor1": "Israeli Air Force",
+      "actor2": "Palestinian Islamic Jihad",
+      "incidents": 58,
+      "fatalities": 470
+    },
+    {
+      "actor1": "Israeli Navy",
+      "actor2": "Palestinian Islamic Jihad",
+      "incidents": 55,
+      "fatalities": 309
+    },
+    {
+      "actor1": "Israel Defense Forces (IDF)",
+      "actor2": "Hamas Military Wing",
+      "incidents": 54,
+      "fatalities": 747
+    },
+    {
+      "actor1": "Mossad",
+      "actor2": "Hamas Military Wing",
+      "incidents": 51,
+      "fatalities": 500
+    },
+    {
+      "actor1": "Israel Defense Forces (IDF)",
+      "actor2": "Civilian Population",
+      "incidents": 51,
+      "fatalities": 471
+    },
+    {
+      "actor1": "Israeli Air Force",
+      "actor2": "PFLP",
+      "incidents": 51,
+      "fatalities": 673
+    },
+    {
+      "actor1": "Mossad",
+      "actor2": "Palestinian Islamic Jihad",
+      "incidents": 49,
+      "fatalities": 453
+    },
+    {
+      "actor1": "Mossad",
+      "actor2": "PFLP",
+      "incidents": 48,
+      "fatalities": 418
+    },
+    {
+      "actor1": "Israeli Navy",
+      "actor2": "PFLP",
+      "incidents": 48,
+      "fatalities": 521
+    },
+    {
+      "actor1": "Israeli Navy",
+      "actor2": "Hamas Military Wing",
+      "incidents": 47,
+      "fatalities": 343
+    },
+    {
+      "actor1": "Israeli Navy",
+      "actor2": "Civilian Population",
+      "incidents": 47,
+      "fatalities": 634
+    },
+    {
+      "actor1": "CIA",
+      "actor2": "UNIFIL",
+      "incidents": 33,
+      "fatalities": 731
+    },
+    {
+      "actor1": "Mossad",
+      "actor2": "Lebanese Armed Forces",
+      "incidents": 31,
+      "fatalities": 251
+    },
+    {
+      "actor1": "US Air Force",
+      "actor2": "Hezbollah",
+      "incidents": 30,
+      "fatalities": 196
+    },
+    {
+      "actor1": "Mossad",
+      "actor2": "UNIFIL",
+      "incidents": 27,
+      "fatalities": 407
+    },
+    {
+      "actor1": "US Navy 5th Fleet",
+      "actor2": "Lebanese Armed Forces",
+      "incidents": 27,
+      "fatalities": 382
+    },
+    {
+      "actor1": "Israeli Navy",
+      "actor2": "Lebanese Armed Forces",
+      "incidents": 26,
+      "fatalities": 236
+    },
+    {
+      "actor1": "Israel Defense Forces (IDF)",
+      "actor2": "UNIFIL",
+      "incidents": 25,
+      "fatalities": 384
+    },
+    {
+      "actor1": "Israeli Air Force",
+      "actor2": "Hezbollah",
+      "incidents": 25,
+      "fatalities": 199
+    },
+    {
+      "actor1": "Mossad",
+      "actor2": "Hezbollah",
+      "incidents": 25,
+      "fatalities": 249
+    },
+    {
+      "actor1": "US Air Force",
+      "actor2": "UNIFIL",
+      "incidents": 25,
+      "fatalities": 292
+    },
+    {
+      "actor1": "US Central Command (CENTCOM)",
+      "actor2": "UNIFIL",
+      "incidents": 25,
+      "fatalities": 166
+    },
+    {
+      "actor1": "Israel Defense Forces (IDF)",
+      "actor2": "Hezbollah",
+      "incidents": 25,
+      "fatalities": 388
+    },
+    {
+      "actor1": "Israeli Navy",
+      "actor2": "Hezbollah",
+      "incidents": 24,
+      "fatalities": 126
+    },
+    {
+      "actor1": "Israeli Navy",
+      "actor2": "UNIFIL",
+      "incidents": 22,
+      "fatalities": 84
+    }
+  ],
+  "geo_hotspots": [
+    {
+      "country": "Palestine",
+      "location": "Gaza Strip",
+      "events": 264,
+      "fatalities": 2570,
+      "avg_lat": 31.3551681818,
+      "avg_lon": 34.3065814394,
+      "displaced": 17772
+    },
+    {
+      "country": "Palestine",
+      "location": "Rafah",
+      "events": 202,
+      "fatalities": 2458,
+      "avg_lat": 31.279160396,
+      "avg_lon": 34.2389267327,
+      "displaced": 16583
+    },
+    {
+      "country": "Lebanon",
+      "location": "Southern Lebanon",
+      "events": 239,
+      "fatalities": 2138,
+      "avg_lat": 33.2714430962,
+      "avg_lon": 35.2010711297,
+      "displaced": 12076
+    },
+    {
+      "country": "Lebanon",
+      "location": "Hezbollah Stronghold",
+      "events": 195,
+      "fatalities": 2063,
+      "avg_lat": 33.5623969231,
+      "avg_lon": 35.3755374359,
+      "displaced": 13386
+    },
+    {
+      "country": "Palestine",
+      "location": "Khan Younis",
+      "events": 200,
+      "fatalities": 2001,
+      "avg_lat": 31.344423,
+      "avg_lon": 34.308991,
+      "displaced": 9824
+    },
+    {
+      "country": "Israel",
+      "location": "Northern Israel",
+      "events": 175,
+      "fatalities": 1987,
+      "avg_lat": 32.7910668571,
+      "avg_lon": 35.5326771429,
+      "displaced": 13439
+    },
+    {
+      "country": "International Waters",
+      "location": "Red Sea",
+      "events": 181,
+      "fatalities": 1979,
+      "avg_lat": 19.999340884,
+      "avg_lon": 37.999358011,
+      "displaced": 17564
+    },
+    {
+      "country": "Palestine",
+      "location": "West Bank",
+      "events": 187,
+      "fatalities": 1959,
+      "avg_lat": 31.9483727273,
+      "avg_lon": 35.2328117647,
+      "displaced": 14410
+    },
+    {
+      "country": "Lebanon",
+      "location": "Beirut",
+      "events": 133,
+      "fatalities": 1840,
+      "avg_lat": 33.8950285714,
+      "avg_lon": 35.5068037594,
+      "displaced": 18409
+    },
+    {
+      "country": "Iran",
+      "location": "Khuzestan Province",
+      "events": 156,
+      "fatalities": 1835,
+      "avg_lat": 31.3192416667,
+      "avg_lon": 48.6703717949,
+      "displaced": 15140
+    },
+    {
+      "country": "Iraq",
+      "location": "Baghdad",
+      "events": 107,
+      "fatalities": 1607,
+      "avg_lat": 33.3264102804,
+      "avg_lon": 44.3661962617,
+      "displaced": 14475
+    },
+    {
+      "country": "Syria",
+      "location": "Syrian Border",
+      "events": 110,
+      "fatalities": 1483,
+      "avg_lat": 33.5166472727,
+      "avg_lon": 36.2732727273,
+      "displaced": 8841
+    },
+    {
+      "country": "Israel",
+      "location": "Tel Aviv",
+      "events": 115,
+      "fatalities": 1233,
+      "avg_lat": 32.0814234783,
+      "avg_lon": 34.7881165217,
+      "displaced": 8360
+    },
+    {
+      "country": "International Waters",
+      "location": "Strait of Hormuz",
+      "events": 113,
+      "fatalities": 854,
+      "avg_lat": 26.5979734513,
+      "avg_lon": 56.2676646018,
+      "displaced": 3955
+    },
+    {
+      "country": "Iran",
+      "location": "Tehran",
+      "events": 123,
+      "fatalities": 831,
+      "avg_lat": 35.6907138211,
+      "avg_lon": 51.3919,
+      "displaced": 6047
+    }
+  ],
+  "escalation_periods": [
+    {
+      "period": "Soleimani Assassination & Retaliation",
+      "start": "2020-01-03",
+      "end": "2020-02-28",
+      "days": 57,
+      "events": 65,
+      "fatalities": 819,
+      "events_per_day": 1.14,
+      "fatalities_per_day": 14.37,
+      "civilian_deaths": 378,
+      "displaced": 7176
+    },
+    {
+      "period": "Operation Guardian of the Walls",
+      "start": "2021-05-10",
+      "end": "2021-05-21",
+      "days": 12,
+      "events": 22,
+      "fatalities": 414,
+      "events_per_day": 1.83,
+      "fatalities_per_day": 34.5,
+      "civilian_deaths": 200,
+      "displaced": 6291
+    },
+    {
+      "period": "Operation Breaking Dawn",
+      "start": "2022-08-05",
+      "end": "2022-08-07",
+      "days": 3,
+      "events": 7,
+      "fatalities": 29,
+      "events_per_day": 2.33,
+      "fatalities_per_day": 9.67,
+      "civilian_deaths": 11,
+      "displaced": 535
+    },
+    {
+      "period": "Gaza War (Oct 7 & Aftermath)",
+      "start": "2023-10-07",
+      "end": "2024-05-31",
+      "days": 238,
+      "events": 312,
+      "fatalities": 7359,
+      "events_per_day": 1.31,
+      "fatalities_per_day": 30.92,
+      "civilian_deaths": 3734,
+      "displaced": 108552
+    },
+    {
+      "period": "Iran Direct Attack on Israel",
+      "start": "2024-04-01",
+      "end": "2024-04-30",
+      "days": 30,
+      "events": 48,
+      "fatalities": 781,
+      "events_per_day": 1.6,
+      "fatalities_per_day": 26.03,
+      "civilian_deaths": 422,
+      "displaced": 7771
+    },
+    {
+      "period": "Pager Attacks & Hezbollah Escalation",
+      "start": "2024-09-17",
+      "end": "2024-10-31",
+      "days": 45,
+      "events": 64,
+      "fatalities": 1753,
+      "events_per_day": 1.42,
+      "fatalities_per_day": 38.96,
+      "civilian_deaths": 698,
+      "displaced": 16173
+    },
+    {
+      "period": "Gaza Ceasefire Period",
+      "start": "2025-01-01",
+      "end": "2025-03-31",
+      "days": 90,
+      "events": 96,
+      "fatalities": 1049,
+      "events_per_day": 1.07,
+      "fatalities_per_day": 11.66,
+      "civilian_deaths": 485,
+      "displaced": 7310
+    }
+  ],
+  "sql_top_months": [
+    {
+      "year_month": "2024-05",
+      "total_fatalities": 1715,
+      "event_count": 37,
+      "civilian_deaths": 912,
+      "avg_fat_per_event": 46.35
+    },
+    {
+      "year_month": "2024-10",
+      "total_fatalities": 1413,
+      "event_count": 44,
+      "civilian_deaths": 561,
+      "avg_fat_per_event": 32.11
+    },
+    {
+      "year_month": "2024-01",
+      "total_fatalities": 1012,
+      "event_count": 35,
+      "civilian_deaths": 593,
+      "avg_fat_per_event": 28.91
+    },
+    {
+      "year_month": "2024-03",
+      "total_fatalities": 1005,
+      "event_count": 44,
+      "civilian_deaths": 440,
+      "avg_fat_per_event": 22.84
+    },
+    {
+      "year_month": "2024-02",
+      "total_fatalities": 964,
+      "event_count": 47,
+      "civilian_deaths": 495,
+      "avg_fat_per_event": 20.51
+    },
+    {
+      "year_month": "2023-12",
+      "total_fatalities": 940,
+      "event_count": 39,
+      "civilian_deaths": 459,
+      "avg_fat_per_event": 24.1
+    },
+    {
+      "year_month": "2024-04",
+      "total_fatalities": 781,
+      "event_count": 48,
+      "civilian_deaths": 422,
+      "avg_fat_per_event": 16.27
+    },
+    {
+      "year_month": "2023-11",
+      "total_fatalities": 634,
+      "event_count": 36,
+      "civilian_deaths": 258,
+      "avg_fat_per_event": 17.61
+    },
+    {
+      "year_month": "2021-05",
+      "total_fatalities": 619,
+      "event_count": 46,
+      "civilian_deaths": 296,
+      "avg_fat_per_event": 13.46
+    },
+    {
+      "year_month": "2023-03",
+      "total_fatalities": 554,
+      "event_count": 65,
+      "civilian_deaths": 214,
+      "avg_fat_per_event": 8.52
+    }
+  ],
+  "sql_actor_ranking": [
+    {
+      "actor1": "Israel Defense Forces (IDF)",
+      "events_initiated": 291,
+      "total_fatalities": 3904,
+      "avg_fatalities_per_event": 13.42,
+      "civilians_killed": 1820
+    },
+    {
+      "actor1": "Israeli Air Force",
+      "events_initiated": 289,
+      "total_fatalities": 3079,
+      "avg_fatalities_per_event": 10.65,
+      "civilians_killed": 1430
+    },
+    {
+      "actor1": "Mossad",
+      "events_initiated": 289,
+      "total_fatalities": 2807,
+      "avg_fatalities_per_event": 9.71,
+      "civilians_killed": 1339
+    },
+    {
+      "actor1": "Israeli Navy",
+      "events_initiated": 269,
+      "total_fatalities": 2253,
+      "avg_fatalities_per_event": 8.38,
+      "civilians_killed": 1028
+    },
+    {
+      "actor1": "Iran-backed militias",
+      "events_initiated": 101,
+      "total_fatalities": 1878,
+      "avg_fatalities_per_event": 18.59,
+      "civilians_killed": 837
+    },
+    {
+      "actor1": "Hezbollah",
+      "events_initiated": 80,
+      "total_fatalities": 1217,
+      "avg_fatalities_per_event": 15.21,
+      "civilians_killed": 600
+    },
+    {
+      "actor1": "CIA",
+      "events_initiated": 76,
+      "total_fatalities": 1113,
+      "avg_fatalities_per_event": 14.64,
+      "civilians_killed": 571
+    },
+    {
+      "actor1": "Iran-backed Proxies",
+      "events_initiated": 82,
+      "total_fatalities": 1034,
+      "avg_fatalities_per_event": 12.61,
+      "civilians_killed": 471
+    },
+    {
+      "actor1": "Syrian Arab Army",
+      "events_initiated": 107,
+      "total_fatalities": 981,
+      "avg_fatalities_per_event": 9.17,
+      "civilians_killed": 448
+    },
+    {
+      "actor1": "Kurdish SDF",
+      "events_initiated": 91,
+      "total_fatalities": 958,
+      "avg_fatalities_per_event": 10.53,
+      "civilians_killed": 429
+    },
+    {
+      "actor1": "ISIS remnants",
+      "events_initiated": 101,
+      "total_fatalities": 886,
+      "avg_fatalities_per_event": 8.77,
+      "civilians_killed": 410
+    },
+    {
+      "actor1": "US Navy 5th Fleet",
+      "events_initiated": 68,
+      "total_fatalities": 882,
+      "avg_fatalities_per_event": 12.97,
+      "civilians_killed": 386
+    },
+    {
+      "actor1": "Islamic Revolutionary Guard Corps (IRGC)",
+      "events_initiated": 79,
+      "total_fatalities": 758,
+      "avg_fatalities_per_event": 9.59,
+      "civilians_killed": 363
+    },
+    {
+      "actor1": "Hamas",
+      "events_initiated": 102,
+      "total_fatalities": 734,
+      "avg_fatalities_per_event": 7.2,
+      "civilians_killed": 304
+    },
+    {
+      "actor1": "Iran Ministry of Intelligence",
+      "events_initiated": 79,
+      "total_fatalities": 681,
+      "avg_fatalities_per_event": 8.62,
+      "civilians_killed": 291
+    }
+  ],
+  "sql_yearly": [
+    {
+      "year": 2020,
+      "events": 487,
+      "fatalities": 3851,
+      "civilian_deaths": 1839,
+      "displacement": 16011,
+      "avg_fatalities": 7.91
+    },
+    {
+      "year": 2021,
+      "events": 465,
+      "fatalities": 3759,
+      "civilian_deaths": 1791,
+      "displacement": 15762,
+      "avg_fatalities": 8.08
+    },
+    {
+      "year": 2022,
+      "events": 456,
+      "fatalities": 3671,
+      "civilian_deaths": 1674,
+      "displacement": 10600,
+      "avg_fatalities": 8.05
+    },
+    {
+      "year": 2023,
+      "events": 498,
+      "fatalities": 5433,
+      "civilian_deaths": 2439,
+      "displacement": 41296,
+      "avg_fatalities": 10.91
+    },
+    {
+      "year": 2024,
+      "events": 498,
+      "fatalities": 9075,
+      "civilian_deaths": 4330,
+      "displacement": 99302,
+      "avg_fatalities": 18.22
+    },
+    {
+      "year": 2025,
+      "events": 96,
+      "fatalities": 1049,
+      "civilian_deaths": 485,
+      "displacement": 7310,
+      "avg_fatalities": 10.93
+    }
+  ],
+  "sql_event_civilian": [
+    {
+      "event_type": "Blockade/Siege",
+      "events": 103,
+      "total_fatalities": 9019,
+      "civilians_killed": 4587,
+      "civilian_pct": 50.9,
+      "displaced": 72602
+    },
+    {
+      "event_type": "Ground Offensive",
+      "events": 153,
+      "total_fatalities": 4991,
+      "civilians_killed": 2428,
+      "civilian_pct": 48.6,
+      "displaced": 34960
+    },
+    {
+      "event_type": "Artillery Shelling",
+      "events": 235,
+      "total_fatalities": 3931,
+      "civilians_killed": 1870,
+      "civilian_pct": 47.6,
+      "displaced": 28227
+    },
+    {
+      "event_type": "Airstrike",
+      "events": 414,
+      "total_fatalities": 3754,
+      "civilians_killed": 1634,
+      "civilian_pct": 43.5,
+      "displaced": 21037
+    },
+    {
+      "event_type": "Armed Clash",
+      "events": 182,
+      "total_fatalities": 1659,
+      "civilians_killed": 767,
+      "civilian_pct": 46.2,
+      "displaced": 9992
+    },
+    {
+      "event_type": "Missile Strike",
+      "events": 297,
+      "total_fatalities": 1328,
+      "civilians_killed": 549,
+      "civilian_pct": 41.3,
+      "displaced": 8877
+    },
+    {
+      "event_type": "Drone Attack",
+      "events": 282,
+      "total_fatalities": 936,
+      "civilians_killed": 320,
+      "civilian_pct": 34.2,
+      "displaced": 5686
+    },
+    {
+      "event_type": "IED/Explosion",
+      "events": 69,
+      "total_fatalities": 327,
+      "civilians_killed": 133,
+      "civilian_pct": 40.7,
+      "displaced": 2755
+    },
+    {
+      "event_type": "Naval Incident",
+      "events": 97,
+      "total_fatalities": 318,
+      "civilians_killed": 99,
+      "civilian_pct": 31.1,
+      "displaced": 2544
+    },
+    {
+      "event_type": "Rocket Attack",
+      "events": 196,
+      "total_fatalities": 294,
+      "civilians_killed": 93,
+      "civilian_pct": 31.6,
+      "displaced": 1888
+    },
+    {
+      "event_type": "Assassination",
+      "events": 80,
+      "total_fatalities": 230,
+      "civilians_killed": 70,
+      "civilian_pct": 30.4,
+      "displaced": 1313
+    },
+    {
+      "event_type": "Hostage/Abduction",
+      "events": 42,
+      "total_fatalities": 51,
+      "civilians_killed": 8,
+      "civilian_pct": 15.7,
+      "displaced": 400
+    },
+    {
+      "event_type": "Protest/Demonstration",
+      "events": 174,
+      "total_fatalities": 0,
+      "civilians_killed": 0,
+      "civilian_pct": null,
+      "displaced": 0
+    },
+    {
+      "event_type": "Diplomatic Incident",
+      "events": 68,
+      "total_fatalities": 0,
+      "civilians_killed": 0,
+      "civilian_pct": null,
+      "displaced": 0
+    },
+    {
+      "event_type": "Cyber Attack",
+      "events": 108,
+      "total_fatalities": 0,
+      "civilians_killed": 0,
+      "civilian_pct": null,
+      "displaced": 0
+    }
+  ],
+  "sql_locations": [
+    {
+      "location": "Gaza Strip",
+      "country": "Palestine",
+      "total_events": 264,
+      "total_fatalities": 2570,
+      "total_displaced": 17772,
+      "single_worst_event": 222,
+      "avg_intensity": 9.73
+    },
+    {
+      "location": "Rafah",
+      "country": "Palestine",
+      "total_events": 202,
+      "total_fatalities": 2458,
+      "total_displaced": 16583,
+      "single_worst_event": 169,
+      "avg_intensity": 12.17
+    },
+    {
+      "location": "Southern Lebanon",
+      "country": "Lebanon",
+      "total_events": 239,
+      "total_fatalities": 2138,
+      "total_displaced": 12076,
+      "single_worst_event": 182,
+      "avg_intensity": 8.95
+    },
+    {
+      "location": "Hezbollah Stronghold",
+      "country": "Lebanon",
+      "total_events": 195,
+      "total_fatalities": 2063,
+      "total_displaced": 13386,
+      "single_worst_event": 189,
+      "avg_intensity": 10.58
+    },
+    {
+      "location": "Khan Younis",
+      "country": "Palestine",
+      "total_events": 200,
+      "total_fatalities": 2001,
+      "total_displaced": 9824,
+      "single_worst_event": 144,
+      "avg_intensity": 10.01
+    },
+    {
+      "location": "Northern Israel",
+      "country": "Israel",
+      "total_events": 175,
+      "total_fatalities": 1987,
+      "total_displaced": 13439,
+      "single_worst_event": 234,
+      "avg_intensity": 11.35
+    },
+    {
+      "location": "Red Sea",
+      "country": "International Waters",
+      "total_events": 181,
+      "total_fatalities": 1979,
+      "total_displaced": 17564,
+      "single_worst_event": 203,
+      "avg_intensity": 10.93
+    },
+    {
+      "location": "West Bank",
+      "country": "Palestine",
+      "total_events": 187,
+      "total_fatalities": 1959,
+      "total_displaced": 14410,
+      "single_worst_event": 130,
+      "avg_intensity": 10.48
+    },
+    {
+      "location": "Beirut",
+      "country": "Lebanon",
+      "total_events": 133,
+      "total_fatalities": 1840,
+      "total_displaced": 18409,
+      "single_worst_event": 327,
+      "avg_intensity": 13.83
+    },
+    {
+      "location": "Khuzestan Province",
+      "country": "Iran",
+      "total_events": 156,
+      "total_fatalities": 1835,
+      "total_displaced": 15140,
+      "single_worst_event": 169,
+      "avg_intensity": 11.76
+    },
+    {
+      "location": "Baghdad",
+      "country": "Iraq",
+      "total_events": 107,
+      "total_fatalities": 1607,
+      "total_displaced": 14475,
+      "single_worst_event": 258,
+      "avg_intensity": 15.02
+    },
+    {
+      "location": "Syrian Border",
+      "country": "Syria",
+      "total_events": 110,
+      "total_fatalities": 1483,
+      "total_displaced": 8841,
+      "single_worst_event": 286,
+      "avg_intensity": 13.48
+    },
+    {
+      "location": "Tel Aviv",
+      "country": "Israel",
+      "total_events": 115,
+      "total_fatalities": 1233,
+      "total_displaced": 8360,
+      "single_worst_event": 230,
+      "avg_intensity": 10.72
+    },
+    {
+      "location": "Strait of Hormuz",
+      "country": "International Waters",
+      "total_events": 113,
+      "total_fatalities": 854,
+      "total_displaced": 3955,
+      "single_worst_event": 70,
+      "avg_intensity": 7.56
+    },
+    {
+      "location": "Tehran",
+      "country": "Iran",
+      "total_events": 123,
+      "total_fatalities": 831,
+      "total_displaced": 6047,
+      "single_worst_event": 86,
+      "avg_intensity": 6.76
+    }
+  ]
+}

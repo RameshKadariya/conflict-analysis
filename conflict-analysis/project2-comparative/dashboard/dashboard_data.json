@@ -1,0 +1,2368 @@
+{
+  "metadata": {
+    "title": "Comparative Conflict Analysis: Pakistan-India & Ukraine-Russia",
+    "author": "Ramesh Kadariya",
+    "website": "rameshkadariya.com.np",
+    "generated": "2026-04-12T11:43:39.075088"
+  },
+  "pakistan_india": {
+    "kpis": {
+      "total_events": 1800,
+      "total_fatalities": 10944,
+      "civilian_deaths": 2677,
+      "civilian_pct": 24.5,
+      "militant_deaths": 3602,
+      "sf_deaths": 4795,
+      "peak_nuclear_tension": 0.94,
+      "avg_nuclear_tension": 0.199,
+      "date_range": "2019-01-01 \u2013 2025-03-31"
+    },
+    "yearly": [
+      {
+        "year": 2019,
+        "events": 287,
+        "total_fatalities": 2167,
+        "security_forces_killed": 948,
+        "militants_killed": 742,
+        "civilians_killed": 502,
+        "avg_nuclear_tension": 0.262
+      },
+      {
+        "year": 2020,
+        "events": 253,
+        "total_fatalities": 1355,
+        "security_forces_killed": 579,
+        "militants_killed": 441,
+        "civilians_killed": 354,
+        "avg_nuclear_tension": 0.184
+      },
+      {
+        "year": 2021,
+        "events": 314,
+        "total_fatalities": 1561,
+        "security_forces_killed": 677,
+        "militants_killed": 516,
+        "civilians_killed": 392,
+        "avg_nuclear_tension": 0.159
+      },
+      {
+        "year": 2022,
+        "events": 276,
+        "total_fatalities": 1549,
+        "security_forces_killed": 655,
+        "militants_killed": 510,
+        "civilians_killed": 398,
+        "avg_nuclear_tension": 0.18
+      },
+      {
+        "year": 2023,
+        "events": 296,
+        "total_fatalities": 1818,
+        "security_forces_killed": 786,
+        "militants_killed": 594,
+        "civilians_killed": 459,
+        "avg_nuclear_tension": 0.195
+      },
+      {
+        "year": 2024,
+        "events": 305,
+        "total_fatalities": 1942,
+        "security_forces_killed": 876,
+        "militants_killed": 622,
+        "civilians_killed": 461,
+        "avg_nuclear_tension": 0.188
+      },
+      {
+        "year": 2025,
+        "events": 69,
+        "total_fatalities": 552,
+        "security_forces_killed": 274,
+        "militants_killed": 177,
+        "civilians_killed": 111,
+        "avg_nuclear_tension": 0.316
+      }
+    ],
+    "event_types": [
+      {
+        "event_type": "Terrorist Attack",
+        "count": 142,
+        "total_fat": 2250,
+        "avg_fat": 15.85,
+        "sec_forces": 1081,
+        "militants": 813,
+        "civs": 391
+      },
+      {
+        "event_type": "Surgical Strike",
+        "count": 53,
+        "total_fat": 1642,
+        "avg_fat": 30.98,
+        "sec_forces": 837,
+        "militants": 665,
+        "civs": 191
+      },
+      {
+        "event_type": "Artillery Exchange",
+        "count": 190,
+        "total_fat": 1407,
+        "avg_fat": 7.41,
+        "sec_forces": 610,
+        "militants": 455,
+        "civs": 351
+      },
+      {
+        "event_type": "Cross-LoC Firing",
+        "count": 310,
+        "total_fat": 1214,
+        "avg_fat": 3.92,
+        "sec_forces": 456,
+        "militants": 355,
+        "civs": 406
+      },
+      {
+        "event_type": "Security Force Ambush",
+        "count": 113,
+        "total_fat": 1004,
+        "avg_fat": 8.88,
+        "sec_forces": 446,
+        "militants": 313,
+        "civs": 256
+      },
+      {
+        "event_type": "Counter-Insurgency Operation",
+        "count": 159,
+        "total_fat": 938,
+        "avg_fat": 5.9,
+        "sec_forces": 394,
+        "militants": 297,
+        "civs": 252
+      },
+      {
+        "event_type": "IED/Mine Blast",
+        "count": 144,
+        "total_fat": 901,
+        "avg_fat": 6.26,
+        "sec_forces": 388,
+        "militants": 274,
+        "civs": 248
+      },
+      {
+        "event_type": "Militant Infiltration",
+        "count": 195,
+        "total_fat": 602,
+        "avg_fat": 3.09,
+        "sec_forces": 230,
+        "militants": 167,
+        "civs": 208
+      },
+      {
+        "event_type": "Aerial Incident",
+        "count": 91,
+        "total_fat": 517,
+        "avg_fat": 5.68,
+        "sec_forces": 203,
+        "militants": 168,
+        "civs": 150
+      },
+      {
+        "event_type": "Civilian Casualty",
+        "count": 77,
+        "total_fat": 259,
+        "avg_fat": 3.36,
+        "sec_forces": 100,
+        "militants": 64,
+        "civs": 95
+      },
+      {
+        "event_type": "Ceasefire Violation",
+        "count": 75,
+        "total_fat": 130,
+        "avg_fat": 1.73,
+        "sec_forces": 35,
+        "militants": 23,
+        "civs": 72
+      },
+      {
+        "event_type": "Naval Standoff",
+        "count": 59,
+        "total_fat": 80,
+        "avg_fat": 1.36,
+        "sec_forces": 15,
+        "militants": 8,
+        "civs": 57
+      }
+    ],
+    "weapons": [
+      {
+        "weapons_used": "Mortars",
+        "events": 178,
+        "fatalities": 1250
+      },
+      {
+        "weapons_used": "IED",
+        "events": 170,
+        "fatalities": 1125
+      },
+      {
+        "weapons_used": "Sniper Fire",
+        "events": 185,
+        "fatalities": 1117
+      },
+      {
+        "weapons_used": "Drones",
+        "events": 153,
+        "fatalities": 1067
+      },
+      {
+        "weapons_used": "Air-to-Ground Missiles",
+        "events": 171,
+        "fatalities": 990
+      },
+      {
+        "weapons_used": "Fighter Jets",
+        "events": 157,
+        "fatalities": 965
+      },
+      {
+        "weapons_used": "Unknown",
+        "events": 166,
+        "fatalities": 927
+      },
+      {
+        "weapons_used": "Small Arms",
+        "events": 156,
+        "fatalities": 916
+      },
+      {
+        "weapons_used": "Rockets",
+        "events": 171,
+        "fatalities": 903
+      },
+      {
+        "weapons_used": "Ballistic Missiles",
+        "events": 147,
+        "fatalities": 857
+      }
+    ],
+    "locations": [
+      {
+        "location": "Line of Control (LoC)",
+        "events": 439,
+        "fatalities": 2609,
+        "civilians": 625
+      },
+      {
+        "location": "Pulwama District",
+        "events": 171,
+        "fatalities": 1193,
+        "civilians": 265
+      },
+      {
+        "location": "Poonch",
+        "events": 164,
+        "fatalities": 992,
+        "civilians": 231
+      },
+      {
+        "location": "Rajouri",
+        "events": 118,
+        "fatalities": 780,
+        "civilians": 181
+      },
+      {
+        "location": "Muzaffarabad",
+        "events": 98,
+        "fatalities": 713,
+        "civilians": 165
+      },
+      {
+        "location": "Balakot",
+        "events": 110,
+        "fatalities": 707,
+        "civilians": 191
+      },
+      {
+        "location": "Srinagar",
+        "events": 107,
+        "fatalities": 682,
+        "civilians": 150
+      },
+      {
+        "location": "Kupwara",
+        "events": 143,
+        "fatalities": 608,
+        "civilians": 169
+      },
+      {
+        "location": "Islamabad",
+        "events": 57,
+        "fatalities": 442,
+        "civilians": 118
+      },
+      {
+        "location": "Siachen Glacier",
+        "events": 82,
+        "fatalities": 412,
+        "civilians": 100
+      },
+      {
+        "location": "Sir Creek",
+        "events": 52,
+        "fatalities": 397,
+        "civilians": 106
+      },
+      {
+        "location": "Wagah Border",
+        "events": 59,
+        "fatalities": 394,
+        "civilians": 97
+      }
+    ],
+    "monthly": [
+      {
+        "year_month": "2019-01",
+        "events": 36,
+        "fatalities": 145,
+        "nuclear_tension": 0.149
+      },
+      {
+        "year_month": "2019-02",
+        "events": 19,
+        "fatalities": 154,
+        "nuclear_tension": 0.363
+      },
+      {
+        "year_month": "2019-03",
+        "events": 23,
+        "fatalities": 226,
+        "nuclear_tension": 0.239
+      },
+      {
+        "year_month": "2019-04",
+        "events": 20,
+        "fatalities": 145,
+        "nuclear_tension": 0.143
+      },
+      {
+        "year_month": "2019-05",
+        "events": 13,
+        "fatalities": 42,
+        "nuclear_tension": 0.154
+      },
+      {
+        "year_month": "2019-06",
+        "events": 20,
+        "fatalities": 97,
+        "nuclear_tension": 0.147
+      },
+      {
+        "year_month": "2019-07",
+        "events": 24,
+        "fatalities": 93,
+        "nuclear_tension": 0.149
+      },
+      {
+        "year_month": "2019-08",
+        "events": 20,
+        "fatalities": 122,
+        "nuclear_tension": 0.32
+      },
+      {
+        "year_month": "2019-09",
+        "events": 30,
+        "fatalities": 355,
+        "nuclear_tension": 0.373
+      },
+      {
+        "year_month": "2019-10",
+        "events": 19,
+        "fatalities": 189,
+        "nuclear_tension": 0.363
+      },
+      {
+        "year_month": "2019-11",
+        "events": 35,
+        "fatalities": 321,
+        "nuclear_tension": 0.344
+      },
+      {
+        "year_month": "2019-12",
+        "events": 28,
+        "fatalities": 278,
+        "nuclear_tension": 0.342
+      },
+      {
+        "year_month": "2020-01",
+        "events": 24,
+        "fatalities": 90,
+        "nuclear_tension": 0.144
+      },
+      {
+        "year_month": "2020-02",
+        "events": 18,
+        "fatalities": 86,
+        "nuclear_tension": 0.147
+      },
+      {
+        "year_month": "2020-03",
+        "events": 24,
+        "fatalities": 122,
+        "nuclear_tension": 0.153
+      },
+      {
+        "year_month": "2020-04",
+        "events": 25,
+        "fatalities": 119,
+        "nuclear_tension": 0.157
+      },
+      {
+        "year_month": "2020-05",
+        "events": 17,
+        "fatalities": 45,
+        "nuclear_tension": 0.152
+      },
+      {
+        "year_month": "2020-06",
+        "events": 25,
+        "fatalities": 155,
+        "nuclear_tension": 0.3
+      },
+      {
+        "year_month": "2020-07",
+        "events": 13,
+        "fatalities": 104,
+        "nuclear_tension": 0.265
+      },
+      {
+        "year_month": "2020-08",
+        "events": 23,
+        "fatalities": 300,
+        "nuclear_tension": 0.289
+      },
+      {
+        "year_month": "2020-09",
+        "events": 19,
+        "fatalities": 97,
+        "nuclear_tension": 0.153
+      },
+      {
+        "year_month": "2020-10",
+        "events": 26,
+        "fatalities": 111,
+        "nuclear_tension": 0.148
+      },
+      {
+        "year_month": "2020-11",
+        "events": 24,
+        "fatalities": 74,
+        "nuclear_tension": 0.148
+      },
+      {
+        "year_month": "2020-12",
+        "events": 15,
+        "fatalities": 52,
+        "nuclear_tension": 0.154
+      },
+      {
+        "year_month": "2021-01",
+        "events": 20,
+        "fatalities": 135,
+        "nuclear_tension": 0.138
+      },
+      {
+        "year_month": "2021-02",
+        "events": 25,
+        "fatalities": 79,
+        "nuclear_tension": 0.163
+      },
+      {
+        "year_month": "2021-03",
+        "events": 23,
+        "fatalities": 174,
+        "nuclear_tension": 0.265
+      },
+      {
+        "year_month": "2021-04",
+        "events": 31,
+        "fatalities": 180,
+        "nuclear_tension": 0.155
+      },
+      {
+        "year_month": "2021-05",
+        "events": 30,
+        "fatalities": 128,
+        "nuclear_tension": 0.159
+      },
+      {
+        "year_month": "2021-06",
+        "events": 33,
+        "fatalities": 197,
+        "nuclear_tension": 0.147
+      },
+      {
+        "year_month": "2021-07",
+        "events": 18,
+        "fatalities": 64,
+        "nuclear_tension": 0.149
+      },
+      {
+        "year_month": "2021-08",
+        "events": 24,
+        "fatalities": 151,
+        "nuclear_tension": 0.147
+      },
+      {
+        "year_month": "2021-09",
+        "events": 28,
+        "fatalities": 113,
+        "nuclear_tension": 0.148
+      },
+      {
+        "year_month": "2021-10",
+        "events": 24,
+        "fatalities": 90,
+        "nuclear_tension": 0.155
+      },
+      {
+        "year_month": "2021-11",
+        "events": 24,
+        "fatalities": 108,
+        "nuclear_tension": 0.145
+      },
+      {
+        "year_month": "2021-12",
+        "events": 34,
+        "fatalities": 142,
+        "nuclear_tension": 0.151
+      },
+      {
+        "year_month": "2022-01",
+        "events": 30,
+        "fatalities": 168,
+        "nuclear_tension": 0.162
+      },
+      {
+        "year_month": "2022-02",
+        "events": 27,
+        "fatalities": 146,
+        "nuclear_tension": 0.147
+      },
+      {
+        "year_month": "2022-03",
+        "events": 25,
+        "fatalities": 75,
+        "nuclear_tension": 0.157
+      },
+      {
+        "year_month": "2022-04",
+        "events": 27,
+        "fatalities": 172,
+        "nuclear_tension": 0.156
+      },
+      {
+        "year_month": "2022-05",
+        "events": 21,
+        "fatalities": 137,
+        "nuclear_tension": 0.144
+      },
+      {
+        "year_month": "2022-06",
+        "events": 21,
+        "fatalities": 86,
+        "nuclear_tension": 0.141
+      },
+      {
+        "year_month": "2022-07",
+        "events": 14,
+        "fatalities": 50,
+        "nuclear_tension": 0.138
+      },
+      {
+        "year_month": "2022-08",
+        "events": 20,
+        "fatalities": 86,
+        "nuclear_tension": 0.148
+      },
+      {
+        "year_month": "2022-09",
+        "events": 24,
+        "fatalities": 129,
+        "nuclear_tension": 0.15
+      },
+      {
+        "year_month": "2022-10",
+        "events": 20,
+        "fatalities": 154,
+        "nuclear_tension": 0.252
+      },
+      {
+        "year_month": "2022-11",
+        "events": 25,
+        "fatalities": 179,
+        "nuclear_tension": 0.276
+      },
+      {
+        "year_month": "2022-12",
+        "events": 22,
+        "fatalities": 167,
+        "nuclear_tension": 0.288
+      },
+      {
+        "year_month": "2023-01",
+        "events": 29,
+        "fatalities": 131,
+        "nuclear_tension": 0.143
+      },
+      {
+        "year_month": "2023-02",
+        "events": 34,
+        "fatalities": 141,
+        "nuclear_tension": 0.149
+      },
+      {
+        "year_month": "2023-03",
+        "events": 21,
+        "fatalities": 89,
+        "nuclear_tension": 0.149
+      },
+      {
+        "year_month": "2023-04",
+        "events": 27,
+        "fatalities": 106,
+        "nuclear_tension": 0.153
+      },
+      {
+        "year_month": "2023-05",
+        "events": 24,
+        "fatalities": 246,
+        "nuclear_tension": 0.375
+      },
+      {
+        "year_month": "2023-06",
+        "events": 21,
+        "fatalities": 239,
+        "nuclear_tension": 0.321
+      },
+      {
+        "year_month": "2023-07",
+        "events": 29,
+        "fatalities": 385,
+        "nuclear_tension": 0.299
+      },
+      {
+        "year_month": "2023-08",
+        "events": 31,
+        "fatalities": 97,
+        "nuclear_tension": 0.152
+      },
+      {
+        "year_month": "2023-09",
+        "events": 16,
+        "fatalities": 112,
+        "nuclear_tension": 0.152
+      },
+      {
+        "year_month": "2023-10",
+        "events": 23,
+        "fatalities": 121,
+        "nuclear_tension": 0.146
+      },
+      {
+        "year_month": "2023-11",
+        "events": 19,
+        "fatalities": 43,
+        "nuclear_tension": 0.155
+      },
+      {
+        "year_month": "2023-12",
+        "events": 22,
+        "fatalities": 108,
+        "nuclear_tension": 0.154
+      },
+      {
+        "year_month": "2024-01",
+        "events": 16,
+        "fatalities": 77,
+        "nuclear_tension": 0.152
+      },
+      {
+        "year_month": "2024-02",
+        "events": 26,
+        "fatalities": 128,
+        "nuclear_tension": 0.147
+      },
+      {
+        "year_month": "2024-03",
+        "events": 28,
+        "fatalities": 136,
+        "nuclear_tension": 0.149
+      },
+      {
+        "year_month": "2024-04",
+        "events": 25,
+        "fatalities": 243,
+        "nuclear_tension": 0.19
+      },
+      {
+        "year_month": "2024-05",
+        "events": 28,
+        "fatalities": 410,
+        "nuclear_tension": 0.522
+      },
+      {
+        "year_month": "2024-06",
+        "events": 20,
+        "fatalities": 103,
+        "nuclear_tension": 0.149
+      },
+      {
+        "year_month": "2024-07",
+        "events": 30,
+        "fatalities": 187,
+        "nuclear_tension": 0.15
+      },
+      {
+        "year_month": "2024-08",
+        "events": 27,
+        "fatalities": 103,
+        "nuclear_tension": 0.15
+      },
+      {
+        "year_month": "2024-09",
+        "events": 28,
+        "fatalities": 154,
+        "nuclear_tension": 0.158
+      },
+      {
+        "year_month": "2024-10",
+        "events": 23,
+        "fatalities": 111,
+        "nuclear_tension": 0.151
+      },
+      {
+        "year_month": "2024-11",
+        "events": 27,
+        "fatalities": 153,
+        "nuclear_tension": 0.146
+      },
+      {
+        "year_month": "2024-12",
+        "events": 27,
+        "fatalities": 137,
+        "nuclear_tension": 0.151
+      },
+      {
+        "year_month": "2025-01",
+        "events": 14,
+        "fatalities": 97,
+        "nuclear_tension": 0.359
+      },
+      {
+        "year_month": "2025-02",
+        "events": 31,
+        "fatalities": 280,
+        "nuclear_tension": 0.305
+      },
+      {
+        "year_month": "2025-03",
+        "events": 24,
+        "fatalities": 175,
+        "nuclear_tension": 0.305
+      }
+    ],
+    "sql_yearly": [
+      {
+        "year": 2019,
+        "events": 287,
+        "total_killed": 2167,
+        "sf_killed": 948,
+        "militants_killed": 742,
+        "civilians": 502,
+        "avg_nuke_tension": 0.262,
+        "avg_fat_per_event": 7.55
+      },
+      {
+        "year": 2020,
+        "events": 253,
+        "total_killed": 1355,
+        "sf_killed": 579,
+        "militants_killed": 441,
+        "civilians": 354,
+        "avg_nuke_tension": 0.184,
+        "avg_fat_per_event": 5.36
+      },
+      {
+        "year": 2021,
+        "events": 314,
+        "total_killed": 1561,
+        "sf_killed": 677,
+        "militants_killed": 516,
+        "civilians": 392,
+        "avg_nuke_tension": 0.159,
+        "avg_fat_per_event": 4.97
+      },
+      {
+        "year": 2022,
+        "events": 276,
+        "total_killed": 1549,
+        "sf_killed": 655,
+        "militants_killed": 510,
+        "civilians": 398,
+        "avg_nuke_tension": 0.18,
+        "avg_fat_per_event": 5.61
+      },
+      {
+        "year": 2023,
+        "events": 296,
+        "total_killed": 1818,
+        "sf_killed": 786,
+        "militants_killed": 594,
+        "civilians": 459,
+        "avg_nuke_tension": 0.195,
+        "avg_fat_per_event": 6.14
+      },
+      {
+        "year": 2024,
+        "events": 305,
+        "total_killed": 1942,
+        "sf_killed": 876,
+        "militants_killed": 622,
+        "civilians": 461,
+        "avg_nuke_tension": 0.188,
+        "avg_fat_per_event": 6.37
+      },
+      {
+        "year": 2025,
+        "events": 69,
+        "total_killed": 552,
+        "sf_killed": 274,
+        "militants_killed": 177,
+        "civilians": 111,
+        "avg_nuke_tension": 0.316,
+        "avg_fat_per_event": 8.0
+      }
+    ],
+    "sql_locations": [
+      {
+        "location": "Line of Control (LoC)",
+        "region": "Kashmir",
+        "events": 439,
+        "total_fatalities": 2609,
+        "civilian_deaths": 625,
+        "avg_nuclear_tension": 0.204
+      },
+      {
+        "location": "Pulwama District",
+        "region": "India-Kashmir",
+        "events": 171,
+        "total_fatalities": 1193,
+        "civilian_deaths": 265,
+        "avg_nuclear_tension": 0.188
+      },
+      {
+        "location": "Poonch",
+        "region": "India-Kashmir",
+        "events": 164,
+        "total_fatalities": 992,
+        "civilian_deaths": 231,
+        "avg_nuclear_tension": 0.208
+      },
+      {
+        "location": "Rajouri",
+        "region": "India-Kashmir",
+        "events": 118,
+        "total_fatalities": 780,
+        "civilian_deaths": 181,
+        "avg_nuclear_tension": 0.201
+      },
+      {
+        "location": "Muzaffarabad",
+        "region": "Pakistan-AJK",
+        "events": 98,
+        "total_fatalities": 713,
+        "civilian_deaths": 165,
+        "avg_nuclear_tension": 0.207
+      },
+      {
+        "location": "Balakot",
+        "region": "Pakistan-KPK",
+        "events": 110,
+        "total_fatalities": 707,
+        "civilian_deaths": 191,
+        "avg_nuclear_tension": 0.174
+      },
+      {
+        "location": "Srinagar",
+        "region": "India-Kashmir",
+        "events": 107,
+        "total_fatalities": 682,
+        "civilian_deaths": 150,
+        "avg_nuclear_tension": 0.214
+      },
+      {
+        "location": "Kupwara",
+        "region": "India-Kashmir",
+        "events": 143,
+        "total_fatalities": 608,
+        "civilian_deaths": 169,
+        "avg_nuclear_tension": 0.201
+      },
+      {
+        "location": "Islamabad",
+        "region": "Pakistan",
+        "events": 57,
+        "total_fatalities": 442,
+        "civilian_deaths": 118,
+        "avg_nuclear_tension": 0.216
+      },
+      {
+        "location": "Siachen Glacier",
+        "region": "Disputed",
+        "events": 82,
+        "total_fatalities": 412,
+        "civilian_deaths": 100,
+        "avg_nuclear_tension": 0.192
+      },
+      {
+        "location": "Sir Creek",
+        "region": "Disputed",
+        "events": 52,
+        "total_fatalities": 397,
+        "civilian_deaths": 106,
+        "avg_nuclear_tension": 0.212
+      },
+      {
+        "location": "Wagah Border",
+        "region": "Border",
+        "events": 59,
+        "total_fatalities": 394,
+        "civilian_deaths": 97,
+        "avg_nuclear_tension": 0.203
+      },
+      {
+        "location": "Lahore",
+        "region": "Pakistan",
+        "events": 72,
+        "total_fatalities": 392,
+        "civilian_deaths": 96,
+        "avg_nuclear_tension": 0.181
+      },
+      {
+        "location": "New Delhi",
+        "region": "India",
+        "events": 69,
+        "total_fatalities": 324,
+        "civilian_deaths": 89,
+        "avg_nuclear_tension": 0.18
+      },
+      {
+        "location": "Arabian Sea",
+        "region": "International Waters",
+        "events": 59,
+        "total_fatalities": 299,
+        "civilian_deaths": 94,
+        "avg_nuclear_tension": 0.187
+      }
+    ],
+    "sql_events": [
+      {
+        "event_type": "Terrorist Attack",
+        "occurrences": 142,
+        "total_fatalities": 2250,
+        "civilian_deaths": 391,
+        "avg_intensity": 15.85
+      },
+      {
+        "event_type": "Surgical Strike",
+        "occurrences": 53,
+        "total_fatalities": 1642,
+        "civilian_deaths": 191,
+        "avg_intensity": 30.98
+      },
+      {
+        "event_type": "Artillery Exchange",
+        "occurrences": 190,
+        "total_fatalities": 1407,
+        "civilian_deaths": 351,
+        "avg_intensity": 7.41
+      },
+      {
+        "event_type": "Cross-LoC Firing",
+        "occurrences": 310,
+        "total_fatalities": 1214,
+        "civilian_deaths": 406,
+        "avg_intensity": 3.92
+      },
+      {
+        "event_type": "Security Force Ambush",
+        "occurrences": 113,
+        "total_fatalities": 1004,
+        "civilian_deaths": 256,
+        "avg_intensity": 8.88
+      },
+      {
+        "event_type": "Counter-Insurgency Operation",
+        "occurrences": 159,
+        "total_fatalities": 938,
+        "civilian_deaths": 252,
+        "avg_intensity": 5.9
+      },
+      {
+        "event_type": "IED/Mine Blast",
+        "occurrences": 144,
+        "total_fatalities": 901,
+        "civilian_deaths": 248,
+        "avg_intensity": 6.26
+      },
+      {
+        "event_type": "Militant Infiltration",
+        "occurrences": 195,
+        "total_fatalities": 602,
+        "civilian_deaths": 208,
+        "avg_intensity": 3.09
+      },
+      {
+        "event_type": "Aerial Incident",
+        "occurrences": 91,
+        "total_fatalities": 517,
+        "civilian_deaths": 150,
+        "avg_intensity": 5.68
+      },
+      {
+        "event_type": "Civilian Casualty",
+        "occurrences": 77,
+        "total_fatalities": 259,
+        "civilian_deaths": 95,
+        "avg_intensity": 3.36
+      },
+      {
+        "event_type": "Ceasefire Violation",
+        "occurrences": 75,
+        "total_fatalities": 130,
+        "civilian_deaths": 72,
+        "avg_intensity": 1.73
+      },
+      {
+        "event_type": "Naval Standoff",
+        "occurrences": 59,
+        "total_fatalities": 80,
+        "civilian_deaths": 57,
+        "avg_intensity": 1.36
+      },
+      {
+        "event_type": "Protest/Demonstration",
+        "occurrences": 92,
+        "total_fatalities": 0,
+        "civilian_deaths": 0,
+        "avg_intensity": 0.0
+      },
+      {
+        "event_type": "Nuclear Signal",
+        "occurrences": 24,
+        "total_fatalities": 0,
+        "civilian_deaths": 0,
+        "avg_intensity": 0.0
+      },
+      {
+        "event_type": "Diplomatic Expulsion",
+        "occurrences": 76,
+        "total_fatalities": 0,
+        "civilian_deaths": 0,
+        "avg_intensity": 0.0
+      }
+    ],
+    "high_tension": [
+      {
+        "event_date": "2024-05-24 00:00:00",
+        "event_type": "Security Force Ambush",
+        "location": "Line of Control (LoC)",
+        "total_fatalities": 13,
+        "nuclear_tension_index": 0.94,
+        "weapons_used": "Sniper Fire"
+      },
+      {
+        "event_date": "2024-05-25 00:00:00",
+        "event_type": "Terrorist Attack",
+        "location": "Sir Creek",
+        "total_fatalities": 26,
+        "nuclear_tension_index": 0.93,
+        "weapons_used": "Mortars"
+      },
+      {
+        "event_date": "2024-05-13 00:00:00",
+        "event_type": "Terrorist Attack",
+        "location": "New Delhi",
+        "total_fatalities": 26,
+        "nuclear_tension_index": 0.92,
+        "weapons_used": "Rockets"
+      },
+      {
+        "event_date": "2024-05-23 00:00:00",
+        "event_type": "Artillery Exchange",
+        "location": "Line of Control (LoC)",
+        "total_fatalities": 32,
+        "nuclear_tension_index": 0.92,
+        "weapons_used": "Drones"
+      },
+      {
+        "event_date": "2024-05-21 00:00:00",
+        "event_type": "Terrorist Attack",
+        "location": "Muzaffarabad",
+        "total_fatalities": 19,
+        "nuclear_tension_index": 0.88,
+        "weapons_used": "Fighter Jets"
+      },
+      {
+        "event_date": "2024-05-12 00:00:00",
+        "event_type": "Security Force Ambush",
+        "location": "Rajouri",
+        "total_fatalities": 22,
+        "nuclear_tension_index": 0.87,
+        "weapons_used": "Rockets"
+      },
+      {
+        "event_date": "2024-05-07 00:00:00",
+        "event_type": "Artillery Exchange",
+        "location": "Line of Control (LoC)",
+        "total_fatalities": 9,
+        "nuclear_tension_index": 0.85,
+        "weapons_used": "Mortars"
+      },
+      {
+        "event_date": "2019-03-02 00:00:00",
+        "event_type": "Militant Infiltration",
+        "location": "Kupwara",
+        "total_fatalities": 23,
+        "nuclear_tension_index": 0.8,
+        "weapons_used": "Unknown"
+      },
+      {
+        "event_date": "2019-02-28 00:00:00",
+        "event_type": "Terrorist Attack",
+        "location": "Pulwama District",
+        "total_fatalities": 35,
+        "nuclear_tension_index": 0.75,
+        "weapons_used": "Sniper Fire"
+      },
+      {
+        "event_date": "2019-03-01 00:00:00",
+        "event_type": "IED/Mine Blast",
+        "location": "Siachen Glacier",
+        "total_fatalities": 8,
+        "nuclear_tension_index": 0.75,
+        "weapons_used": "Mortars"
+      },
+      {
+        "event_date": "2019-02-14 00:00:00",
+        "event_type": "Cross-LoC Firing",
+        "location": "Srinagar",
+        "total_fatalities": 14,
+        "nuclear_tension_index": 0.71,
+        "weapons_used": "Drones"
+      },
+      {
+        "event_date": "2019-02-26 00:00:00",
+        "event_type": "IED/Mine Blast",
+        "location": "Line of Control (LoC)",
+        "total_fatalities": 17,
+        "nuclear_tension_index": 0.71,
+        "weapons_used": "Air-to-Ground Missiles"
+      },
+      {
+        "event_date": "2019-03-02 00:00:00",
+        "event_type": "Artillery Exchange",
+        "location": "Line of Control (LoC)",
+        "total_fatalities": 5,
+        "nuclear_tension_index": 0.7,
+        "weapons_used": "Drones"
+      }
+    ]
+  },
+  "ukraine_russia": {
+    "kpis": {
+      "total_events": 3000,
+      "total_fatalities": 178166,
+      "russian_casualties": 92221,
+      "ukrainian_casualties": 85945,
+      "civilian_deaths": 25258,
+      "civilian_pct": 14.2,
+      "net_territory_km2": -128.6,
+      "date_range": "2022-02-24 \u2013 2025-03-31"
+    },
+    "yearly": [
+      {
+        "year": 2022,
+        "events": 794,
+        "total_fatalities": 49605,
+        "russian_casualties": 25679,
+        "ukrainian_casualties": 23926,
+        "civilian_deaths": 7172,
+        "territory_change": -75.0
+      },
+      {
+        "year": 2023,
+        "events": 1004,
+        "total_fatalities": 56841,
+        "russian_casualties": 29367,
+        "ukrainian_casualties": 27474,
+        "civilian_deaths": 7870,
+        "territory_change": 4.3
+      },
+      {
+        "year": 2024,
+        "events": 942,
+        "total_fatalities": 55002,
+        "russian_casualties": 28541,
+        "ukrainian_casualties": 26461,
+        "civilian_deaths": 7664,
+        "territory_change": -65.3
+      },
+      {
+        "year": 2025,
+        "events": 260,
+        "total_fatalities": 16718,
+        "russian_casualties": 8634,
+        "ukrainian_casualties": 8084,
+        "civilian_deaths": 2552,
+        "territory_change": 7.4
+      }
+    ],
+    "oblasts": [
+      {
+        "oblast": "Donetsk Oblast",
+        "events": 557,
+        "total_fat": 32401,
+        "ru_cas": 16661,
+        "ua_cas": 15740,
+        "civ": 4606,
+        "territory": -43.1
+      },
+      {
+        "oblast": "Zaporizhzhia Oblast",
+        "events": 292,
+        "total_fat": 17170,
+        "ru_cas": 8864,
+        "ua_cas": 8306,
+        "civ": 2445,
+        "territory": -11.6
+      },
+      {
+        "oblast": "Kharkiv Oblast",
+        "events": 281,
+        "total_fat": 17044,
+        "ru_cas": 8684,
+        "ua_cas": 8360,
+        "civ": 2544,
+        "territory": -8.0
+      },
+      {
+        "oblast": "Bakhmut",
+        "events": 241,
+        "total_fat": 15261,
+        "ru_cas": 7959,
+        "ua_cas": 7302,
+        "civ": 2175,
+        "territory": -11.7
+      },
+      {
+        "oblast": "Luhansk Oblast",
+        "events": 224,
+        "total_fat": 13563,
+        "ru_cas": 7097,
+        "ua_cas": 6466,
+        "civ": 1894,
+        "territory": -12.3
+      },
+      {
+        "oblast": "Kherson Oblast",
+        "events": 211,
+        "total_fat": 12764,
+        "ru_cas": 6690,
+        "ua_cas": 6074,
+        "civ": 1680,
+        "territory": -11.5
+      },
+      {
+        "oblast": "Avdiivka",
+        "events": 211,
+        "total_fat": 12621,
+        "ru_cas": 6480,
+        "ua_cas": 6141,
+        "civ": 1752,
+        "territory": 26.2
+      },
+      {
+        "oblast": "Mariupol",
+        "events": 216,
+        "total_fat": 11741,
+        "ru_cas": 5903,
+        "ua_cas": 5838,
+        "civ": 1661,
+        "territory": -14.3
+      },
+      {
+        "oblast": "Odessa",
+        "events": 147,
+        "total_fat": 10113,
+        "ru_cas": 5357,
+        "ua_cas": 4756,
+        "civ": 1433,
+        "territory": 17.5
+      },
+      {
+        "oblast": "Kyiv",
+        "events": 138,
+        "total_fat": 8408,
+        "ru_cas": 4438,
+        "ua_cas": 3970,
+        "civ": 1206,
+        "territory": -19.6
+      },
+      {
+        "oblast": "Crimea",
+        "events": 117,
+        "total_fat": 7420,
+        "ru_cas": 3775,
+        "ua_cas": 3645,
+        "civ": 1042,
+        "territory": 1.5
+      },
+      {
+        "oblast": "Dnipro",
+        "events": 122,
+        "total_fat": 6827,
+        "ru_cas": 3622,
+        "ua_cas": 3205,
+        "civ": 963,
+        "territory": -22.8
+      },
+      {
+        "oblast": "Black Sea",
+        "events": 95,
+        "total_fat": 4940,
+        "ru_cas": 2564,
+        "ua_cas": 2376,
+        "civ": 675,
+        "territory": -16.7
+      },
+      {
+        "oblast": "Lviv",
+        "events": 86,
+        "total_fat": 4489,
+        "ru_cas": 2383,
+        "ua_cas": 2106,
+        "civ": 674,
+        "territory": -16.4
+      },
+      {
+        "oblast": "Kursk Oblast (RU)",
+        "events": 62,
+        "total_fat": 3404,
+        "ru_cas": 1744,
+        "ua_cas": 1660,
+        "civ": 508,
+        "territory": 14.2
+      }
+    ],
+    "munitions": [
+      {
+        "munitions_used": "Iskander-M",
+        "events": 242,
+        "fatalities": 14970,
+        "civilians": 2188
+      },
+      {
+        "munitions_used": "Kalibr Cruise Missile",
+        "events": 236,
+        "fatalities": 14109,
+        "civilians": 2215
+      },
+      {
+        "munitions_used": "Kinzhal",
+        "events": 217,
+        "fatalities": 13786,
+        "civilians": 1931
+      },
+      {
+        "munitions_used": "Javelin ATM",
+        "events": 208,
+        "fatalities": 13720,
+        "civilians": 2017
+      },
+      {
+        "munitions_used": "Bayraktar TB2",
+        "events": 223,
+        "fatalities": 12981,
+        "civilians": 1901
+      },
+      {
+        "munitions_used": "Thermobaric Weapon",
+        "events": 229,
+        "fatalities": 12870,
+        "civilians": 1922
+      },
+      {
+        "munitions_used": "HIMARS",
+        "events": 217,
+        "fatalities": 12636,
+        "civilians": 1720
+      },
+      {
+        "munitions_used": "Small Arms",
+        "events": 204,
+        "fatalities": 12409,
+        "civilians": 1670
+      },
+      {
+        "munitions_used": "Howitzer 155mm",
+        "events": 211,
+        "fatalities": 12297,
+        "civilians": 1651
+      },
+      {
+        "munitions_used": "S-300",
+        "events": 207,
+        "fatalities": 12125,
+        "civilians": 1606
+      },
+      {
+        "munitions_used": "Shahed-136 Drone",
+        "events": 194,
+        "fatalities": 12077,
+        "civilians": 1600
+      },
+      {
+        "munitions_used": "Storm Shadow",
+        "events": 205,
+        "fatalities": 11715,
+        "civilians": 1633
+      },
+      {
+        "munitions_used": "Grad MLRS",
+        "events": 192,
+        "fatalities": 11243,
+        "civilians": 1588
+      },
+      {
+        "munitions_used": "Cluster Munition",
+        "events": 215,
+        "fatalities": 11228,
+        "civilians": 1616
+      }
+    ],
+    "monthly": [
+      {
+        "year_month": "2022-02",
+        "events": 10,
+        "fatalities": 879,
+        "russian_cas": 410,
+        "ukrainian_cas": 469
+      },
+      {
+        "year_month": "2022-03",
+        "events": 78,
+        "fatalities": 6657,
+        "russian_cas": 3468,
+        "ukrainian_cas": 3189
+      },
+      {
+        "year_month": "2022-04",
+        "events": 65,
+        "fatalities": 5088,
+        "russian_cas": 2676,
+        "ukrainian_cas": 2412
+      },
+      {
+        "year_month": "2022-05",
+        "events": 79,
+        "fatalities": 3517,
+        "russian_cas": 1842,
+        "ukrainian_cas": 1675
+      },
+      {
+        "year_month": "2022-06",
+        "events": 73,
+        "fatalities": 2970,
+        "russian_cas": 1539,
+        "ukrainian_cas": 1431
+      },
+      {
+        "year_month": "2022-07",
+        "events": 86,
+        "fatalities": 4803,
+        "russian_cas": 2509,
+        "ukrainian_cas": 2294
+      },
+      {
+        "year_month": "2022-08",
+        "events": 92,
+        "fatalities": 6494,
+        "russian_cas": 3325,
+        "ukrainian_cas": 3169
+      },
+      {
+        "year_month": "2022-09",
+        "events": 68,
+        "fatalities": 4332,
+        "russian_cas": 2181,
+        "ukrainian_cas": 2151
+      },
+      {
+        "year_month": "2022-10",
+        "events": 84,
+        "fatalities": 5423,
+        "russian_cas": 2762,
+        "ukrainian_cas": 2661
+      },
+      {
+        "year_month": "2022-11",
+        "events": 83,
+        "fatalities": 5793,
+        "russian_cas": 3047,
+        "ukrainian_cas": 2746
+      },
+      {
+        "year_month": "2022-12",
+        "events": 76,
+        "fatalities": 3649,
+        "russian_cas": 1920,
+        "ukrainian_cas": 1729
+      },
+      {
+        "year_month": "2023-01",
+        "events": 69,
+        "fatalities": 3820,
+        "russian_cas": 1937,
+        "ukrainian_cas": 1883
+      },
+      {
+        "year_month": "2023-02",
+        "events": 81,
+        "fatalities": 4875,
+        "russian_cas": 2577,
+        "ukrainian_cas": 2298
+      },
+      {
+        "year_month": "2023-03",
+        "events": 87,
+        "fatalities": 4760,
+        "russian_cas": 2500,
+        "ukrainian_cas": 2260
+      },
+      {
+        "year_month": "2023-04",
+        "events": 83,
+        "fatalities": 4826,
+        "russian_cas": 2540,
+        "ukrainian_cas": 2286
+      },
+      {
+        "year_month": "2023-05",
+        "events": 91,
+        "fatalities": 5530,
+        "russian_cas": 2854,
+        "ukrainian_cas": 2676
+      },
+      {
+        "year_month": "2023-06",
+        "events": 95,
+        "fatalities": 5902,
+        "russian_cas": 3002,
+        "ukrainian_cas": 2900
+      },
+      {
+        "year_month": "2023-07",
+        "events": 92,
+        "fatalities": 5594,
+        "russian_cas": 2758,
+        "ukrainian_cas": 2836
+      },
+      {
+        "year_month": "2023-08",
+        "events": 84,
+        "fatalities": 5106,
+        "russian_cas": 2642,
+        "ukrainian_cas": 2464
+      },
+      {
+        "year_month": "2023-09",
+        "events": 91,
+        "fatalities": 4818,
+        "russian_cas": 2517,
+        "ukrainian_cas": 2301
+      },
+      {
+        "year_month": "2023-10",
+        "events": 85,
+        "fatalities": 4149,
+        "russian_cas": 2183,
+        "ukrainian_cas": 1966
+      },
+      {
+        "year_month": "2023-11",
+        "events": 73,
+        "fatalities": 3533,
+        "russian_cas": 1805,
+        "ukrainian_cas": 1728
+      },
+      {
+        "year_month": "2023-12",
+        "events": 73,
+        "fatalities": 3928,
+        "russian_cas": 2052,
+        "ukrainian_cas": 1876
+      },
+      {
+        "year_month": "2024-01",
+        "events": 74,
+        "fatalities": 3194,
+        "russian_cas": 1614,
+        "ukrainian_cas": 1580
+      },
+      {
+        "year_month": "2024-02",
+        "events": 62,
+        "fatalities": 4056,
+        "russian_cas": 2078,
+        "ukrainian_cas": 1978
+      },
+      {
+        "year_month": "2024-03",
+        "events": 67,
+        "fatalities": 3810,
+        "russian_cas": 1933,
+        "ukrainian_cas": 1877
+      },
+      {
+        "year_month": "2024-04",
+        "events": 75,
+        "fatalities": 5254,
+        "russian_cas": 2791,
+        "ukrainian_cas": 2463
+      },
+      {
+        "year_month": "2024-05",
+        "events": 75,
+        "fatalities": 3191,
+        "russian_cas": 1667,
+        "ukrainian_cas": 1524
+      },
+      {
+        "year_month": "2024-06",
+        "events": 87,
+        "fatalities": 5218,
+        "russian_cas": 2808,
+        "ukrainian_cas": 2410
+      },
+      {
+        "year_month": "2024-07",
+        "events": 102,
+        "fatalities": 5346,
+        "russian_cas": 2775,
+        "ukrainian_cas": 2571
+      },
+      {
+        "year_month": "2024-08",
+        "events": 88,
+        "fatalities": 5802,
+        "russian_cas": 2979,
+        "ukrainian_cas": 2823
+      },
+      {
+        "year_month": "2024-09",
+        "events": 90,
+        "fatalities": 6800,
+        "russian_cas": 3553,
+        "ukrainian_cas": 3247
+      },
+      {
+        "year_month": "2024-10",
+        "events": 73,
+        "fatalities": 5469,
+        "russian_cas": 2926,
+        "ukrainian_cas": 2543
+      },
+      {
+        "year_month": "2024-11",
+        "events": 82,
+        "fatalities": 3903,
+        "russian_cas": 2010,
+        "ukrainian_cas": 1893
+      },
+      {
+        "year_month": "2024-12",
+        "events": 67,
+        "fatalities": 2959,
+        "russian_cas": 1407,
+        "ukrainian_cas": 1552
+      },
+      {
+        "year_month": "2025-01",
+        "events": 97,
+        "fatalities": 5026,
+        "russian_cas": 2635,
+        "ukrainian_cas": 2391
+      },
+      {
+        "year_month": "2025-02",
+        "events": 84,
+        "fatalities": 5354,
+        "russian_cas": 2770,
+        "ukrainian_cas": 2584
+      },
+      {
+        "year_month": "2025-03",
+        "events": 79,
+        "fatalities": 6338,
+        "russian_cas": 3229,
+        "ukrainian_cas": 3109
+      }
+    ],
+    "sql_yearly": [
+      {
+        "year": 2022,
+        "events": 794,
+        "total_killed": 49605,
+        "russian_dead": 25679,
+        "ukrainian_dead": 23926,
+        "civilian_dead": 7172,
+        "net_territory_km2": -75.0,
+        "avg_fat_per_event": 62.47
+      },
+      {
+        "year": 2023,
+        "events": 1004,
+        "total_killed": 56841,
+        "russian_dead": 29367,
+        "ukrainian_dead": 27474,
+        "civilian_dead": 7870,
+        "net_territory_km2": 4.3,
+        "avg_fat_per_event": 56.61
+      },
+      {
+        "year": 2024,
+        "events": 942,
+        "total_killed": 55002,
+        "russian_dead": 28541,
+        "ukrainian_dead": 26461,
+        "civilian_dead": 7664,
+        "net_territory_km2": -65.3,
+        "avg_fat_per_event": 58.39
+      },
+      {
+        "year": 2025,
+        "events": 260,
+        "total_killed": 16718,
+        "russian_dead": 8634,
+        "ukrainian_dead": 8084,
+        "civilian_dead": 2552,
+        "net_territory_km2": 7.4,
+        "avg_fat_per_event": 64.3
+      }
+    ],
+    "sql_fronts": [
+      {
+        "oblast": "Donetsk Oblast",
+        "front_region": "East Ukraine",
+        "events": 557,
+        "total_fatalities": 32401,
+        "ru_casualties": 16661,
+        "ua_casualties": 15740,
+        "civilian_deaths": 4606,
+        "territory_change_km2": -43.1
+      },
+      {
+        "oblast": "Zaporizhzhia Oblast",
+        "front_region": "South Ukraine",
+        "events": 292,
+        "total_fatalities": 17170,
+        "ru_casualties": 8864,
+        "ua_casualties": 8306,
+        "civilian_deaths": 2445,
+        "territory_change_km2": -11.6
+      },
+      {
+        "oblast": "Kharkiv Oblast",
+        "front_region": "Northeast Ukraine",
+        "events": 281,
+        "total_fatalities": 17044,
+        "ru_casualties": 8684,
+        "ua_casualties": 8360,
+        "civilian_deaths": 2544,
+        "territory_change_km2": -8.0
+      },
+      {
+        "oblast": "Bakhmut",
+        "front_region": "East Ukraine",
+        "events": 241,
+        "total_fatalities": 15261,
+        "ru_casualties": 7959,
+        "ua_casualties": 7302,
+        "civilian_deaths": 2175,
+        "territory_change_km2": -11.7
+      },
+      {
+        "oblast": "Luhansk Oblast",
+        "front_region": "East Ukraine",
+        "events": 224,
+        "total_fatalities": 13563,
+        "ru_casualties": 7097,
+        "ua_casualties": 6466,
+        "civilian_deaths": 1894,
+        "territory_change_km2": -12.3
+      },
+      {
+        "oblast": "Kherson Oblast",
+        "front_region": "South Ukraine",
+        "events": 211,
+        "total_fatalities": 12764,
+        "ru_casualties": 6690,
+        "ua_casualties": 6074,
+        "civilian_deaths": 1680,
+        "territory_change_km2": -11.5
+      },
+      {
+        "oblast": "Avdiivka",
+        "front_region": "East Ukraine",
+        "events": 211,
+        "total_fatalities": 12621,
+        "ru_casualties": 6480,
+        "ua_casualties": 6141,
+        "civilian_deaths": 1752,
+        "territory_change_km2": 26.2
+      },
+      {
+        "oblast": "Mariupol",
+        "front_region": "East Ukraine",
+        "events": 216,
+        "total_fatalities": 11741,
+        "ru_casualties": 5903,
+        "ua_casualties": 5838,
+        "civilian_deaths": 1661,
+        "territory_change_km2": -14.3
+      },
+      {
+        "oblast": "Odessa",
+        "front_region": "South Ukraine",
+        "events": 147,
+        "total_fatalities": 10113,
+        "ru_casualties": 5357,
+        "ua_casualties": 4756,
+        "civilian_deaths": 1433,
+        "territory_change_km2": 17.5
+      },
+      {
+        "oblast": "Kyiv",
+        "front_region": "Central Ukraine",
+        "events": 138,
+        "total_fatalities": 8408,
+        "ru_casualties": 4438,
+        "ua_casualties": 3970,
+        "civilian_deaths": 1206,
+        "territory_change_km2": -19.6
+      },
+      {
+        "oblast": "Crimea",
+        "front_region": "Occupied",
+        "events": 117,
+        "total_fatalities": 7420,
+        "ru_casualties": 3775,
+        "ua_casualties": 3645,
+        "civilian_deaths": 1042,
+        "territory_change_km2": 1.5
+      },
+      {
+        "oblast": "Dnipro",
+        "front_region": "Central Ukraine",
+        "events": 122,
+        "total_fatalities": 6827,
+        "ru_casualties": 3622,
+        "ua_casualties": 3205,
+        "civilian_deaths": 963,
+        "territory_change_km2": -22.8
+      },
+      {
+        "oblast": "Black Sea",
+        "front_region": "Naval Theater",
+        "events": 95,
+        "total_fatalities": 4940,
+        "ru_casualties": 2564,
+        "ua_casualties": 2376,
+        "civilian_deaths": 675,
+        "territory_change_km2": -16.7
+      },
+      {
+        "oblast": "Lviv",
+        "front_region": "West Ukraine",
+        "events": 86,
+        "total_fatalities": 4489,
+        "ru_casualties": 2383,
+        "ua_casualties": 2106,
+        "civilian_deaths": 674,
+        "territory_change_km2": -16.4
+      },
+      {
+        "oblast": "Kursk Oblast (RU)",
+        "front_region": "Russia",
+        "events": 62,
+        "total_fatalities": 3404,
+        "ru_casualties": 1744,
+        "ua_casualties": 1660,
+        "civilian_deaths": 508,
+        "territory_change_km2": 14.2
+      }
+    ],
+    "sql_munitions": [
+      {
+        "munitions_used": "Iskander-M",
+        "events": 242,
+        "fatalities": 14970,
+        "civilian_deaths": 2188,
+        "avg_kill_per_use": 61.86,
+        "civilian_pct": 14.6
+      },
+      {
+        "munitions_used": "Kalibr Cruise Missile",
+        "events": 236,
+        "fatalities": 14109,
+        "civilian_deaths": 2215,
+        "avg_kill_per_use": 59.78,
+        "civilian_pct": 15.7
+      },
+      {
+        "munitions_used": "Kinzhal",
+        "events": 217,
+        "fatalities": 13786,
+        "civilian_deaths": 1931,
+        "avg_kill_per_use": 63.53,
+        "civilian_pct": 14.0
+      },
+      {
+        "munitions_used": "Javelin ATM",
+        "events": 208,
+        "fatalities": 13720,
+        "civilian_deaths": 2017,
+        "avg_kill_per_use": 65.96,
+        "civilian_pct": 14.7
+      },
+      {
+        "munitions_used": "Bayraktar TB2",
+        "events": 223,
+        "fatalities": 12981,
+        "civilian_deaths": 1901,
+        "avg_kill_per_use": 58.21,
+        "civilian_pct": 14.6
+      },
+      {
+        "munitions_used": "Thermobaric Weapon",
+        "events": 229,
+        "fatalities": 12870,
+        "civilian_deaths": 1922,
+        "avg_kill_per_use": 56.2,
+        "civilian_pct": 14.9
+      },
+      {
+        "munitions_used": "HIMARS",
+        "events": 217,
+        "fatalities": 12636,
+        "civilian_deaths": 1720,
+        "avg_kill_per_use": 58.23,
+        "civilian_pct": 13.6
+      },
+      {
+        "munitions_used": "Small Arms",
+        "events": 204,
+        "fatalities": 12409,
+        "civilian_deaths": 1670,
+        "avg_kill_per_use": 60.83,
+        "civilian_pct": 13.5
+      },
+      {
+        "munitions_used": "Howitzer 155mm",
+        "events": 211,
+        "fatalities": 12297,
+        "civilian_deaths": 1651,
+        "avg_kill_per_use": 58.28,
+        "civilian_pct": 13.4
+      },
+      {
+        "munitions_used": "S-300",
+        "events": 207,
+        "fatalities": 12125,
+        "civilian_deaths": 1606,
+        "avg_kill_per_use": 58.57,
+        "civilian_pct": 13.2
+      },
+      {
+        "munitions_used": "Shahed-136 Drone",
+        "events": 194,
+        "fatalities": 12077,
+        "civilian_deaths": 1600,
+        "avg_kill_per_use": 62.25,
+        "civilian_pct": 13.2
+      },
+      {
+        "munitions_used": "Storm Shadow",
+        "events": 205,
+        "fatalities": 11715,
+        "civilian_deaths": 1633,
+        "avg_kill_per_use": 57.15,
+        "civilian_pct": 13.9
+      },
+      {
+        "munitions_used": "Grad MLRS",
+        "events": 192,
+        "fatalities": 11243,
+        "civilian_deaths": 1588,
+        "avg_kill_per_use": 58.56,
+        "civilian_pct": 14.1
+      },
+      {
+        "munitions_used": "Cluster Munition",
+        "events": 215,
+        "fatalities": 11228,
+        "civilian_deaths": 1616,
+        "avg_kill_per_use": 52.22,
+        "civilian_pct": 14.4
+      }
+    ],
+    "sql_monthly": [
+      {
+        "year_month": "2022-02",
+        "total_fatalities": 879,
+        "ru_dead": 410,
+        "ua_dead": 469,
+        "ru_ua_ratio": 0.87,
+        "events": 10
+      },
+      {
+        "year_month": "2022-03",
+        "total_fatalities": 6657,
+        "ru_dead": 3468,
+        "ua_dead": 3189,
+        "ru_ua_ratio": 1.09,
+        "events": 78
+      },
+      {
+        "year_month": "2022-04",
+        "total_fatalities": 5088,
+        "ru_dead": 2676,
+        "ua_dead": 2412,
+        "ru_ua_ratio": 1.11,
+        "events": 65
+      },
+      {
+        "year_month": "2022-05",
+        "total_fatalities": 3517,
+        "ru_dead": 1842,
+        "ua_dead": 1675,
+        "ru_ua_ratio": 1.1,
+        "events": 79
+      },
+      {
+        "year_month": "2022-06",
+        "total_fatalities": 2970,
+        "ru_dead": 1539,
+        "ua_dead": 1431,
+        "ru_ua_ratio": 1.08,
+        "events": 73
+      },
+      {
+        "year_month": "2022-07",
+        "total_fatalities": 4803,
+        "ru_dead": 2509,
+        "ua_dead": 2294,
+        "ru_ua_ratio": 1.09,
+        "events": 86
+      },
+      {
+        "year_month": "2022-08",
+        "total_fatalities": 6494,
+        "ru_dead": 3325,
+        "ua_dead": 3169,
+        "ru_ua_ratio": 1.05,
+        "events": 92
+      },
+      {
+        "year_month": "2022-09",
+        "total_fatalities": 4332,
+        "ru_dead": 2181,
+        "ua_dead": 2151,
+        "ru_ua_ratio": 1.01,
+        "events": 68
+      },
+      {
+        "year_month": "2022-10",
+        "total_fatalities": 5423,
+        "ru_dead": 2762,
+        "ua_dead": 2661,
+        "ru_ua_ratio": 1.04,
+        "events": 84
+      },
+      {
+        "year_month": "2022-11",
+        "total_fatalities": 5793,
+        "ru_dead": 3047,
+        "ua_dead": 2746,
+        "ru_ua_ratio": 1.11,
+        "events": 83
+      },
+      {
+        "year_month": "2022-12",
+        "total_fatalities": 3649,
+        "ru_dead": 1920,
+        "ua_dead": 1729,
+        "ru_ua_ratio": 1.11,
+        "events": 76
+      },
+      {
+        "year_month": "2023-01",
+        "total_fatalities": 3820,
+        "ru_dead": 1937,
+        "ua_dead": 1883,
+        "ru_ua_ratio": 1.03,
+        "events": 69
+      },
+      {
+        "year_month": "2023-02",
+        "total_fatalities": 4875,
+        "ru_dead": 2577,
+        "ua_dead": 2298,
+        "ru_ua_ratio": 1.12,
+        "events": 81
+      },
+      {
+        "year_month": "2023-03",
+        "total_fatalities": 4760,
+        "ru_dead": 2500,
+        "ua_dead": 2260,
+        "ru_ua_ratio": 1.11,
+        "events": 87
+      },
+      {
+        "year_month": "2023-04",
+        "total_fatalities": 4826,
+        "ru_dead": 2540,
+        "ua_dead": 2286,
+        "ru_ua_ratio": 1.11,
+        "events": 83
+      },
+      {
+        "year_month": "2023-05",
+        "total_fatalities": 5530,
+        "ru_dead": 2854,
+        "ua_dead": 2676,
+        "ru_ua_ratio": 1.07,
+        "events": 91
+      },
+      {
+        "year_month": "2023-06",
+        "total_fatalities": 5902,
+        "ru_dead": 3002,
+        "ua_dead": 2900,
+        "ru_ua_ratio": 1.04,
+        "events": 95
+      },
+      {
+        "year_month": "2023-07",
+        "total_fatalities": 5594,
+        "ru_dead": 2758,
+        "ua_dead": 2836,
+        "ru_ua_ratio": 0.97,
+        "events": 92
+      },
+      {
+        "year_month": "2023-08",
+        "total_fatalities": 5106,
+        "ru_dead": 2642,
+        "ua_dead": 2464,
+        "ru_ua_ratio": 1.07,
+        "events": 84
+      },
+      {
+        "year_month": "2023-09",
+        "total_fatalities": 4818,
+        "ru_dead": 2517,
+        "ua_dead": 2301,
+        "ru_ua_ratio": 1.09,
+        "events": 91
+      },
+      {
+        "year_month": "2023-10",
+        "total_fatalities": 4149,
+        "ru_dead": 2183,
+        "ua_dead": 1966,
+        "ru_ua_ratio": 1.11,
+        "events": 85
+      },
+      {
+        "year_month": "2023-11",
+        "total_fatalities": 3533,
+        "ru_dead": 1805,
+        "ua_dead": 1728,
+        "ru_ua_ratio": 1.04,
+        "events": 73
+      },
+      {
+        "year_month": "2023-12",
+        "total_fatalities": 3928,
+        "ru_dead": 2052,
+        "ua_dead": 1876,
+        "ru_ua_ratio": 1.09,
+        "events": 73
+      },
+      {
+        "year_month": "2024-01",
+        "total_fatalities": 3194,
+        "ru_dead": 1614,
+        "ua_dead": 1580,
+        "ru_ua_ratio": 1.02,
+        "events": 74
+      },
+      {
+        "year_month": "2024-02",
+        "total_fatalities": 4056,
+        "ru_dead": 2078,
+        "ua_dead": 1978,
+        "ru_ua_ratio": 1.05,
+        "events": 62
+      },
+      {
+        "year_month": "2024-03",
+        "total_fatalities": 3810,
+        "ru_dead": 1933,
+        "ua_dead": 1877,
+        "ru_ua_ratio": 1.03,
+        "events": 67
+      },
+      {
+        "year_month": "2024-04",
+        "total_fatalities": 5254,
+        "ru_dead": 2791,
+        "ua_dead": 2463,
+        "ru_ua_ratio": 1.13,
+        "events": 75
+      },
+      {
+        "year_month": "2024-05",
+        "total_fatalities": 3191,
+        "ru_dead": 1667,
+        "ua_dead": 1524,
+        "ru_ua_ratio": 1.09,
+        "events": 75
+      },
+      {
+        "year_month": "2024-06",
+        "total_fatalities": 5218,
+        "ru_dead": 2808,
+        "ua_dead": 2410,
+        "ru_ua_ratio": 1.17,
+        "events": 87
+      },
+      {
+        "year_month": "2024-07",
+        "total_fatalities": 5346,
+        "ru_dead": 2775,
+        "ua_dead": 2571,
+        "ru_ua_ratio": 1.08,
+        "events": 102
+      },
+      {
+        "year_month": "2024-08",
+        "total_fatalities": 5802,
+        "ru_dead": 2979,
+        "ua_dead": 2823,
+        "ru_ua_ratio": 1.06,
+        "events": 88
+      },
+      {
+        "year_month": "2024-09",
+        "total_fatalities": 6800,
+        "ru_dead": 3553,
+        "ua_dead": 3247,
+        "ru_ua_ratio": 1.09,
+        "events": 90
+      },
+      {
+        "year_month": "2024-10",
+        "total_fatalities": 5469,
+        "ru_dead": 2926,
+        "ua_dead": 2543,
+        "ru_ua_ratio": 1.15,
+        "events": 73
+      },
+      {
+        "year_month": "2024-11",
+        "total_fatalities": 3903,
+        "ru_dead": 2010,
+        "ua_dead": 1893,
+        "ru_ua_ratio": 1.06,
+        "events": 82
+      },
+      {
+        "year_month": "2024-12",
+        "total_fatalities": 2959,
+        "ru_dead": 1407,
+        "ua_dead": 1552,
+        "ru_ua_ratio": 0.91,
+        "events": 67
+      },
+      {
+        "year_month": "2025-01",
+        "total_fatalities": 5026,
+        "ru_dead": 2635,
+        "ua_dead": 2391,
+        "ru_ua_ratio": 1.1,
+        "events": 97
+      },
+      {
+        "year_month": "2025-02",
+        "total_fatalities": 5354,
+        "ru_dead": 2770,
+        "ua_dead": 2584,
+        "ru_ua_ratio": 1.07,
+        "events": 84
+      },
+      {
+        "year_month": "2025-03",
+        "total_fatalities": 6338,
+        "ru_dead": 3229,
+        "ua_dead": 3109,
+        "ru_ua_ratio": 1.04,
+        "events": 79
+      }
+    ]
+  },
+  "comparison": [
+    {
+      "metric": "Total Events",
+      "pakistan_india": 1800.0,
+      "ukraine_russia": 3000.0
+    },
+    {
+      "metric": "Total Fatalities",
+      "pakistan_india": 10944.0,
+      "ukraine_russia": 178166.0
+    },
+    {
+      "metric": "Civilian Deaths",
+      "pakistan_india": 2677.0,
+      "ukraine_russia": 25258.0
+    },
+    {
+      "metric": "Avg Fatalities/Event",
+      "pakistan_india": 6.08,
+      "ukraine_russia": 59.39
+    },
+    {
+      "metric": "Unique Locations",
+      "pakistan_india": 15.0,
+      "ukraine_russia": 15.0
+    },
+    {
+      "metric": "Analysis Period (days)",
+      "pakistan_india": 2281.0,
+      "ukraine_russia": 1131.0
+    }
+  ]
+}
